@@ -1,0 +1,105 @@
+# Referencias del módulo 236 — FICCT
+
+Fecha de registro: 9 de diciembre de 2026.
+Propósito: conservar las referencias y decisiones para el simulacro de incendio en Unity, proyecto progGraficaSegundoParcial.
+
+## Fuentes y estado de revisión
+
+- Información proporcionada por Juan en este chat.
+- Carpeta original: `D:\8vo semestre\Electiva\ProgGrafica\2doParcial\fotos del modulo`.
+- Inventario comprobado: **21 fotografías JPEG y 2 videos MP4**, 23 archivos en total.
+- En el mensaje se adjuntaron esas 21 fotografías y una imagen adicional de portapapeles. La adicional coincide visualmente con la fotografía del laboratorio `18.49.45 (6)`; no representa otra vista arquitectónica.
+- Las 21 fotografías fueron revisadas visualmente en el mensaje. De cada video se revisaron seis fotogramas distribuidos a lo largo de su duración. No se transcribió el audio ni se revisó cada fotograma.
+- El inventario JSON complementario conserva nombres, rutas, tamaños, dimensiones de fotos, duración de videos y SHA-256. Los originales permanecen en su carpeta; no se importaron como texturas ni se duplicaron en Assets.
+- Todos los archivos de la carpeta aparecen en la lista del mensaje. No se detecta un archivo de esa carpeta que falte adjuntar. No se puede saber si existen más fotos fuera de ella.
+
+## Información confirmada por el usuario
+
+| Zona | Información | Precisión pendiente |
+|---|---|---|
+| Edificio | Módulo 236: planta baja más cuatro pisos superiores, cinco niveles en total; confirmado por Juan | Medidas y plano de distribución |
+| Planta baja | Biblioteca y caja para pagos de verano | Ubicación exacta de caja y de sus accesos |
+| Biblioteca | La foto `WhatsApp Image 2026-12-09 at 18.49.45 (1).jpeg` corresponde al acceso a la biblioteca en planta baja | Distribución interior |
+| Primer piso | Aulas con numeración del tipo 11, 12, 13, 14, 15, 16, 17, 18, 19 | Son ejemplos aportados, no un conteo confirmado de nueve aulas |
+| Segundo piso | Aulas con numeración del tipo 21, 22, 23, 24, 25, 26 | Son ejemplos; cantidad total y ubicación por confirmar |
+| Otros pisos | La numeración sigue el piso según lo indicado por el usuario | No asignar números definitivos a espacios no documentados |
+| Cuarto piso | Cuatro laboratorios con computadoras; nivel confirmado por Juan | Las imágenes no identifican los cuatro individualmente |
+
+## Observaciones visuales para modelar
+
+- Fachada clara con retícula repetida de columnas y vigas, ventanas grandes con marcos metálicos y cortinas, equipos exteriores de aire acondicionado y una franja vertical con el número 236.
+- Planta baja con columnas, accesos, superficies acristaladas y área exterior de pavimento rojizo. Hay estacionamiento y una barrera vehicular en la vista frontal. El punto de encuentro del juego aún no está localizado.
+- **Confirmación posterior de Juan:** planta baja más cuatro niveles superiores, cinco niveles en total, con los cuatro laboratorios en el cuarto piso. Coincide con la lectura de la fachada.
+- Escaleras con peldaños y descansos de acabado gris moteado, barandas de estructura metálica y pasamanos oscuros, paredes claras y ventanas altas. Se ven casilleros en uno de los descansos.
+- Aulas con paredes claras, piso de losetas, pizarras blancas amplias, sillas azules con estructura clara y superficies de trabajo claras o de madera. Hay ventiladores de techo, luminarias rectangulares y proyectores en algunas vistas.
+- Laboratorios con monitores y computadoras de escritorio en mesas, sillas azules, cortinas azules, pizarra y proyector; una vista muestra un gabinete de equipos en altura. Otra imagen muestra portátiles y cableado sobre una mesa; no permite determinar por sí sola qué laboratorio es.
+- Acceso a biblioteca con puerta y paños de vidrio, marcos metálicos y cartelería de biblioteca. No interpretar este acceso como salida de emergencia confirmada.
+- En el segundo video se observa un gabinete rojo de equipo contra incendios en una zona de circulación próxima a escaleras. Su contenido y piso exacto no quedan verificados.
+- No se deducen dimensiones exactas, aforos, número total de aulas, anchuras reglamentarias ni recorridos completos de evacuación a partir de estas vistas.
+
+## Índice de fotografías
+
+Todos los nombres siguientes empiezan por `WhatsApp Image 2026-12-09 at ` y terminan en `.jpeg`.
+
+| Sufijo del nombre | Contenido útil |
+|---|---|
+| 18.49.45 (1) | Acceso a biblioteca, planta baja; identificación confirmada por el usuario |
+| 18.49.45 (2) | Cerramiento interior de vidrio y señal luminosa de salida; espacio exacto sin confirmar |
+| 18.49.45 (3) | Aula, pizarra, sillas y ventilador |
+| 18.49.45 (4) | Vista más amplia de aula y disposición de asientos |
+| 18.49.45 (5) | Mesa con portátiles, sillas y cableado |
+| 18.49.45 (6) | Laboratorio con monitores, proyector, cortinas y gabinete de equipos |
+| 18.49.45 | Laboratorio con computadoras y pizarra |
+| 18.49.46 (1) | Sillas y puestos de laboratorio; poca cobertura del espacio |
+| 18.49.46 (2) | Pizarra y sector de aula; poca cobertura del espacio |
+| 18.49.46 (3) | Descanso, escalera y baranda |
+| 18.49.46 (4) | Aula con mesas, proyector y ventilador; pantalla en primer plano |
+| 18.49.46 (5) | Otra vista de aula y mobiliario |
+| 18.49.46 (6) | Acceso y circulación junto a escalera; reja metálica |
+| 18.49.46 (7) | Tramo de escalera, baranda, ventana y casilleros en descanso |
+| 18.49.46 (8) | Tramo superior y llegada a un nivel con acceso de vidrio |
+| 18.49.46 (9) | Vista muy similar a (8); no contar como ubicación diferente |
+| 18.49.46 (10) | Fachada frontal y acceso exterior, biblioteca visible |
+| 18.49.46 (11) | Fachada en perspectiva, número 236 y explanada exterior |
+| 18.49.46 (12) | Aula, sillas azules, proyector protegido y gabinete elevado |
+| 18.49.46 (13) | Otra vista de aula similar a (12) |
+| 18.49.46 | Puestos de laboratorio, computadoras y cortinas azules |
+
+## Videos
+
+| Archivo | Duración | Referencias observadas en los fotogramas |
+|---|---|---|
+| WhatsApp Video 2026-12-09 at 18.49.49.mp4 | 16,12 s | Interior de aula: mesas, sillas azules, ventanas laterales, luminarias y ventiladores. No es un recorrido completo del edificio |
+| WhatsApp Video 2026-12-09 at 18.49.50.mp4 | 17,47 s | Zona de circulación con columnas, losetas, escalera y gabinete rojo contra incendios. Piso y conexiones por confirmar |
+
+## Información que falta para una distribución fiel
+
+1. Resuelto: PB + cuatro pisos; laboratorios en el cuarto piso. Siguen pendientes las medidas y la distribución exacta.
+2. Un croquis sencillo por piso: pasillo, lado de cada aula, escaleras y accesos; no hace falta un plano profesional.
+3. Número y ubicación de las escaleras, conexión entre tramos y posición de la segunda salida.
+4. Foto o recorrido del patio que se usará como punto de encuentro, incluyendo cómo se llega desde las salidas.
+5. Vista de caja y su ubicación respecto a biblioteca y acceso principal.
+6. Una medida conocida para escalar el modelo: por ejemplo ancho de una puerta o de un pasillo, con método de medición indicado. El resto será aproximado hasta medirlo.
+7. Fotos de números de aulas o un listado por piso, si están disponibles. No es necesario volver a subir las 21 fotos ya registradas.
+
+## Primer paso de implementación
+
+Crear una **distribución provisional por piso** antes del detalle visual y construir una escena de prueba separada, propuesta `Assets/Scenes/FICCT_Modulo236.unity`.
+
+Secuencia:
+
+1. Dibujar el croquis provisional y marcar claramente medidas y ubicaciones supuestas.
+2. Construir con ProBuilder las losas, paredes principales, puertas, pasillos y escaleras, respetando los niveles confirmados.
+3. Identificar espacios: biblioteca y caja en PB; aulas con numeración por piso; cuatro laboratorios en el último nivel. La cantidad de aulas quedará provisional.
+4. Disponer dos salidas y un punto de encuentro; si una ruta se adapta para el juego, documentar la adaptación.
+5. Colocar el controlador de primera persona existente y probar que se puede subir, bajar y evacuar desde cada nivel, con colisiones coherentes.
+6. Guardar un commit funcional, por ejemplo `Construye estructura inicial del modulo 236`, una vez terminada y probada esa etapa.
+7. Después construir el NavMesh y probar una persona desde el último nivel hasta el patio; ampliar a las 20 personas y sus comportamientos exigidos.
+8. Luego añadir rescates, misiones, propagación, extintor, bloqueo de rutas, señalización y resultados según el enunciado.
+
+La escena base `Escenario` se conserva como referencia. Este registro documental no crea ni modifica geometría de Unity. No se afirma una réplica exacta sin las medidas y conexiones faltantes.
+
+
+## Etapa arquitectónica implementada
+
+Ver `../diseno/estructura-modulo236.md` y `../diseno/croquis-modulo236.png`. La escena `FICCT_Modulo236` contiene la estructura inicial de los cinco niveles. Se mantienen como provisionales la distribución de seis aulas por piso, su numeración completa, ambas escaleras y los accesos exteriores. Las notas anteriores conservan el origen y los límites de la evidencia.

@@ -1,0 +1,7 @@
+PASS
+A: PB, aulas, cuatro pisos, escalera oeste y salida principal: PASS; puntos 49/49; pasos 5837
+B: laboratorio, escalera este y salida de emergencia: PASS; puntos 20/20; pasos 1802
+Colision contra pared: True; z=-1,57
+Losas transitables: 5/5
+Proteccion del hueco superior: True; posicion (25.50, 14.43, -0.35)
+Recuperacion automatica tras caida: True
