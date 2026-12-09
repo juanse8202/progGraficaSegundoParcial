@@ -56,81 +56,78 @@ public sealed class Modulo236Recorrido : MonoBehaviour
         StartCoroutine(Verificar());
     }
 
+
     IEnumerator Verificar()
     {
-        verificando = true;
-        verificacionTerminada = false;
-        resultadoVerificacion = "";
-        evidencias.Clear();
-        movimiento.enabled = false;
-        bool ok = true;
-        // Both tests move the actual CharacterController. Teleportation is only used for test setup.
-        Reubicar(puntoInicio);
-        var ruta = new List<Vector3>();
-        ruta.Add(new Vector3(0, 0, -6));
-        ruta.Add(new Vector3(0, 0, -1));
-        ruta.Add(new Vector3(25.5f, 0, -1));
-        for (int piso = 0; piso < 4; piso++)
+        verificando=true;verificacionTerminada=false;resultadoVerificacion="";evidencias.Clear();
+        movimiento.enabled=false;bool ok=true;Reubicar(puntoInicio);
+        var ruta=new List<Vector3>{new Vector3(0,0,-6),new Vector3(0,0,-1),
+            new Vector3(-21,0,-1),new Vector3(-21,0,-3),new Vector3(-22.5f,0,-3)};
+        for(int piso=0;piso<4;piso++)
         {
-            float y = piso * 3.6f;
-            ruta.Add(new Vector3(25.5f, y + 1.8f, 3.9f));
-            ruta.Add(new Vector3(28.5f, y + 1.8f, 3.9f));
-            ruta.Add(new Vector3(28.5f, y + 3.6f, -1));
-            float puerta = piso == 3 ? 12 : 0;
-            ruta.Add(new Vector3(puerta, y + 3.6f, -1));
-            ruta.Add(new Vector3(puerta, y + 3.6f, -6));
-            ruta.Add(new Vector3(puerta, y + 3.6f, -1));
-            if (piso < 3) ruta.Add(new Vector3(25.5f, y + 3.6f, -1));
+            float y=piso*3.6f;
+            ruta.Add(new Vector3(-22.5f,y+1.8f,-7.9f));
+            ruta.Add(new Vector3(-19.5f,y+1.8f,-7.9f));
+            ruta.Add(new Vector3(-19.5f,y+3.6f,-3));
+            ruta.Add(new Vector3(-21,y+3.6f,-3));
+            ruta.Add(new Vector3(-21,y+3.6f,-1));
+            float puerta=piso==3?9:0;
+            ruta.Add(new Vector3(puerta,y+3.6f,-1));
+            ruta.Add(new Vector3(puerta,y+3.6f,piso==3?-4:-6));
+            ruta.Add(new Vector3(puerta,y+3.6f,-1));
+            foreach(int lado in new[]{-1,1})
+            {
+                ruta.Add(new Vector3(16,y+3.6f,lado*1.05f));
+                ruta.Add(new Vector3(20,y+3.6f,lado*1.05f));
+                ruta.Add(new Vector3(20,y+3.6f,lado*5));
+                ruta.Add(new Vector3(20,y+3.6f,lado*1.05f));
+                ruta.Add(new Vector3(16,y+3.6f,lado*1.05f));
+            }
+            ruta.Add(new Vector3(-21,y+3.6f,-1));
+            ruta.Add(new Vector3(-21,y+3.6f,-3));
+            if(piso<3)ruta.Add(new Vector3(-22.5f,y+3.6f,-3));
         }
-        ruta.Add(new Vector3(-28.5f, 14.4f, -1));
-        AgregarBajada(ruta, -1);
-        ruta.Add(new Vector3(-34, 0, -1));
-        ruta.Add(new Vector3(-34, 0, -23));
-        ruta.Add(new Vector3(0, 0, -23));
-        yield return Seguir(ruta, "A: PB, aulas, cuatro pisos, escalera oeste y salida principal", success => ok &= success);
+        ruta.Add(new Vector3(-19.5f,14.4f,-3));
+        AgregarBajada(ruta);
+        ruta.Add(new Vector3(-21,0,-3));ruta.Add(new Vector3(-21,0,0));
+        ruta.Add(new Vector3(-27,0,0));ruta.Add(new Vector3(-27,0,-23));ruta.Add(new Vector3(0,0,-23));
+        yield return Seguir(ruta,"A: cinco niveles, salas, banos, escalera unica y salida principal",success=>ok&=success);
 
-        Reubicar(new Vector3(12, 14.45f, -6));
-        ruta = new List<Vector3> { new Vector3(12,14.4f,-1), new Vector3(28.5f,14.4f,-1) };
-        AgregarBajada(ruta, 1);
-        ruta.Add(new Vector3(34, 0, -1));
-        ruta.Add(new Vector3(34, 0, -23));
-        ruta.Add(new Vector3(0, 0, -23));
-        yield return Seguir(ruta, "B: laboratorio, escalera este y salida de emergencia", success => ok &= success);
-
-        // Probe a solid corridor wall away from the doorway.
-        Reubicar(new Vector3(4, .05f, -1));
-        for (int i = 0; i < 45; i++) cc.Move(new Vector3(0,-.12f,-.10f));
-        bool pared = transform.position.z > -2;
-        ok &= pared;
-        evidencias.Add("Colision contra pared: " + pared + "; z=" + transform.position.z.ToString("F2"));
-
-        // Verify standing surfaces at all floor levels.
-        int soportes = 0;
-        for (int piso = 0; piso < 5; piso++)
+        Reubicar(new Vector3(9,14.45f,-4));
+        ruta=new List<Vector3>{new Vector3(9,14.4f,-1),new Vector3(-21,14.4f,-1),
+            new Vector3(-21,14.4f,-3),new Vector3(-19.5f,14.4f,-3)};
+        AgregarBajada(ruta);
+        ruta.Add(new Vector3(-21,0,-3));ruta.Add(new Vector3(-21,0,-1));
+        ruta.Add(new Vector3(0,0,-1));ruta.Add(new Vector3(0,0,6));
+        ruta.Add(new Vector3(4,0,6));ruta.Add(new Vector3(4,0,13));
+        ruta.Add(new Vector3(27,0,13));ruta.Add(new Vector3(27,0,-23));ruta.Add(new Vector3(0,0,-23));
+        yield return Seguir(ruta,"B: laboratorio, misma escalera y salida alternativa PB",success=>ok&=success);
+        Reubicar(new Vector3(4,.05f,-1));
+        for(int i=0;i<45;i++)cc.Move(new Vector3(0,-.12f,-.10f));
+        bool pared=transform.position.z>-2;ok&=pared;
+        evidencias.Add("Colision contra pared: "+pared+"; z="+transform.position.z.ToString("F2"));
+        int soportes=0;
+        for(int piso=0;piso<5;piso++)
         {
             RaycastHit hit;
-            if (Physics.Raycast(new Vector3(0,piso*3.6f+1,0),Vector3.down,out hit,1.5f,1<<6) &&
-                Mathf.Abs(hit.point.y-piso*3.6f)<.05f) soportes++;
+            if(Physics.Raycast(new Vector3(0,piso*3.6f+1,0),Vector3.down,out hit,1.5f,1<<6)&&
+                Mathf.Abs(hit.point.y-piso*3.6f)<.05f)soportes++;
         }
-        ok &= soportes == 5;
-        evidencias.Add("Losas transitables: " + soportes + "/5");
-        resultadoVerificacion = (ok ? "PASS" : "FAIL") + "\n" + string.Join("\n", evidencias);
-        Reubicar(puntoInicio);
-        movimiento.enabled = true;
-        verificando = false;
-        verificacionTerminada = true;
-        Debug.Log("[FICCT236] " + resultadoVerificacion);
+        ok&=soportes==5;evidencias.Add("Losas transitables: "+soportes+"/5");
+        resultadoVerificacion=(ok?"PASS":"FAIL")+"\n"+string.Join("\n",evidencias);
+        Reubicar(puntoInicio);movimiento.enabled=true;verificando=false;verificacionTerminada=true;
+        Debug.Log("[FICCT236] "+resultadoVerificacion);
     }
 
-    static void AgregarBajada(List<Vector3> ruta, int lado)
+    static void AgregarBajada(List<Vector3> ruta)
     {
-        for (int piso = 4; piso > 0; piso--)
+        for(int piso=4;piso>0;piso--)
         {
-            float y = piso * 3.6f;
-            ruta.Add(new Vector3(lado*28.5f,y-1.8f,3.9f));
-            ruta.Add(new Vector3(lado*25.5f,y-1.8f,3.9f));
-            ruta.Add(new Vector3(lado*25.5f,y-3.6f,-1));
-            if(piso>1) ruta.Add(new Vector3(lado*28.5f,y-3.6f,-1));
+            float y=piso*3.6f;
+            ruta.Add(new Vector3(-19.5f,y-1.8f,-7.9f));
+            ruta.Add(new Vector3(-22.5f,y-1.8f,-7.9f));
+            ruta.Add(new Vector3(-22.5f,y-3.6f,-3));
+            if(piso>1)ruta.Add(new Vector3(-19.5f,y-3.6f,-3));
         }
     }
 

@@ -111,8 +111,11 @@ public static class FICCT236Builder
         Box("Marco_A",room,new Vector3(center-1.15f,y+1.3f,z),new Vector3(.10f,2.6f,.27f),metal);
         Box("Marco_B",room,new Vector3(center+1.15f,y+1.3f,z),new Vector3(.10f,2.6f,.27f),metal);
         // Whiteboard, with no clutter obstructing the passage.
-        Box("Pizarra_Marco",room,new Vector3(center,y+1.8f,zSign*9.72f),new Vector3(4,1.25f,.08f),metal,false);
-        Box("Pizarra",room,new Vector3(center,y+1.8f,zSign*9.66f),new Vector3(3.85f,1.1f,.05f),white,false);
+        float boardX=zSign<0?x1-.22f:x0+.22f;
+        var frame=Box("Pizarra_Marco",room,new Vector3(boardX,y+1.8f,zSign*7.3f),new Vector3(4,1.25f,.08f),metal,false);
+        frame.transform.rotation=Quaternion.Euler(0,90,0);
+        var board=Box("Pizarra",room,new Vector3(boardX+zSign*.06f,y+1.8f,zSign*7.3f),new Vector3(3.85f,1.1f,.05f),white,false);
+        board.transform.rotation=Quaternion.Euler(0,90,0);
         LightAt("Luminaria",room,new Vector3(center,y+3.12f,zSign*6),11,2.2f);
         if(name.StartsWith("Laboratorio"))
         {
@@ -129,6 +132,21 @@ public static class FICCT236Builder
                     Box("Respaldo_"+row+"_"+p,room,new Vector3(xx,y+.83f,zSign*5.75f),new Vector3(.48f,.62f,.08f),blue);
                 }
                 for(int leg=0;leg<2;leg++)Box("Soporte_Mesa",room,new Vector3(x-1.25f+leg*2.5f,y+.36f,zSign*6.9f),new Vector3(.10f,.72f,.85f),metal);
+            }
+        }
+        if(name.StartsWith("Laboratorio"))
+        {
+            var turn=Quaternion.Euler(0,-90,0);
+            for(int row=0;row<3;row++)
+            {
+                var table=room.Find("Mesa_"+row);var pivot=table.position;
+                var items=new List<Transform>();
+                foreach(Transform child in room)
+                    if(child.name=="Mesa_"+row||child.name.StartsWith("Monitor_"+row+"_")||
+                       child.name.StartsWith("Pantalla_"+row+"_")||child.name.StartsWith("Silla_"+row+"_")||
+                       child.name.StartsWith("Respaldo_"+row+"_")||(child.name=="Soporte_Mesa"&&Mathf.Abs(child.position.x-pivot.x)<1.4f))
+                       items.Add(child);
+                foreach(var item in items){item.position=pivot+turn*(item.position-pivot);item.rotation=turn*item.rotation;}
             }
         }
         if(name=="Biblioteca")
@@ -306,7 +324,7 @@ public static class FICCT236Builder
         for(int i=0;i<7;i++)
         foreach(int side in new[]{-1,1})
             Box("Columna_Fachada",building,new Vector3(-24+i*8,9,side*10.17f),new Vector3(.40f,18,.40f),white);
-        Stairwell(-1);Stairwell(1);Outside();
+        Stairwell(-1);Stairwell(1);Outside();ApplyConfirmedFacultyLayout();
 
         var player=new GameObject("Jugador");
         player.layer=7;player.transform.position=new Vector3(0,.05f,0);player.transform.rotation=Quaternion.Euler(0,90,0);
@@ -338,6 +356,112 @@ public static class FICCT236Builder
         EditorSceneManager.CloseScene(original,true);
         Selection.activeGameObject=building.gameObject;
         if(SceneView.lastActiveSceneView!=null)SceneView.lastActiveSceneView.Frame(new Bounds(new Vector3(0,8,0),new Vector3(70,24,44)),false);
-        Debug.Log("[FICCT236] Built five levels; 18 provisional classrooms; 4 laboratories; 2 stairs; "+pieces+" ProBuilder pieces.");
+        Debug.Log("[FICCT236] Built five levels; 18 provisional classrooms; 4 laboratories; 1 stair; bathrooms on every level; "+pieces+" ProBuilder pieces.");
+    }
+
+    public static void ApplyConfirmedFacultyLayout()
+    {
+        if(Application.isPlaying)throw new InvalidOperationException("Exit Play first");
+        building=GameObject.Find("FICCT_Modulo236").transform;
+        if(building.Find("Distribucion_Confirmada")!=null)throw new InvalidOperationException("Layout correction already applied");
+        font=Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+        fontMaterial=AssetDatabase.LoadAssetAtPath<Material>("Assets/FICCT236/Materials/WorldText.mat");
+        white=AssetDatabase.LoadAssetAtPath<Material>("Assets/FICCT236/Materials/Hormigon_Claro.mat");
+        floor=AssetDatabase.LoadAssetAtPath<Material>("Assets/FICCT236/Materials/Loseta_Clara.mat");
+        metal=AssetDatabase.LoadAssetAtPath<Material>("Assets/FICCT236/Materials/Aluminio.mat");
+        blue=AssetDatabase.LoadAssetAtPath<Material>("Assets/FICCT236/Materials/Azul_FICCT.mat");
+        green=AssetDatabase.LoadAssetAtPath<Material>("Assets/FICCT236/Materials/Verde_Salida.mat");
+        wood=AssetDatabase.LoadAssetAtPath<Material>("Assets/FICCT236/Materials/Madera.mat");
+        dark=AssetDatabase.LoadAssetAtPath<Material>("Assets/FICCT236/Materials/Equipo_Oscuro.mat");
+        screen=AssetDatabase.LoadAssetAtPath<Material>("Assets/FICCT236/Materials/Pantalla.mat");
+        UnityEngine.Object.DestroyImmediate(building.Find("Escalera_Este_Emergencia").gameObject);
+        var stairCore=building.Find("Escalera_Oeste_Principal");
+        var discard=new List<GameObject>();
+        foreach(Transform t in stairCore)
+            if(t.name=="Frente_Bajo"||t.name=="Frente_Vidrio"||t.name=="Proteccion_Lateral"||
+               t.name=="Proteccion_Vestibulo"||t.name=="Cubierta"||t.name=="Dintel_Salida"||
+               t.name=="Salida"||t.name=="Salida_Texto"||t.name=="Placa_236"||t.name=="Identificacion_Exterior")
+                discard.Add(t.gameObject);
+        foreach(var go in discard)UnityEngine.Object.DestroyImmediate(go);
+        stairCore.rotation=Quaternion.Euler(0,180,0);
+        stairCore.position=new Vector3(-48,0,-4);
+        stairCore.name="Escalera_Unica_Izquierda";
+        for(int level=0;level<5;level++)
+        {
+            float y=level*3.6f;
+            var p=building.Find(level==0?"00_PlantaBaja":"0"+level+"_Piso");
+            UnityEngine.Object.DestroyImmediate(p.Find("Losa").gameObject);
+            if(level==0)Box("Losa",p,new Vector3(0,y-.12f,0),new Vector3(48,.24f,20),floor);
+            else
+            {
+                Box("Losa_Principal",p,new Vector3(3,y-.12f,0),new Vector3(42,.24f,20),floor);
+                Box("Losa_Oeste_Pasillo",p,new Vector3(-21,y-.12f,3),new Vector3(6,.24f,14),floor);
+                Box("Losa_Oeste_Fachada",p,new Vector3(-21,y-.12f,-9.5f),new Vector3(6,.24f,1),floor);
+            }
+            string left=level==0?"Reserva_PB":level==4?"Laboratorio_1":"Aula_"+(level*10+1);
+            string right=level==0?"Biblioteca":level==4?"Laboratorio_2":"Aula_"+(level*10+3);
+            string rear=level==0?"Reserva_PB_3":level==4?"Laboratorio_4":"Aula_"+(level*10+6);
+            UnityEngine.Object.DestroyImmediate(p.Find(left).gameObject);
+            UnityEngine.Object.DestroyImmediate(p.Find(right).gameObject);
+            UnityEngine.Object.DestroyImmediate(p.Find(rear).gameObject);
+            Room(p,left,-18,level==4?0:-8,-1,y);
+            Room(p,right,level==4?0:8,18,-1,y);
+            Room(p,rear,level==4?0:8,18,1,y);
+            Box("Division_Escalera_Aula",p,new Vector3(-18,y+1.65f,-6),new Vector3(.20f,3.3f,8),white);
+            Box("Acceso_Escalera_Izquierdo",p,new Vector3(-23.1f,y+1.65f,-2),new Vector3(1.8f,3.3f,.20f),white);
+            Box("Acceso_Escalera_Derecho",p,new Vector3(-18.9f,y+1.65f,-2),new Vector3(1.8f,3.3f,.20f),white);
+            Box("Dintel_Escalera",p,new Vector3(-21,y+2.98f,-2),new Vector3(2.4f,.64f,.20f),white);
+            Sign("Acceso_Escalera",p,"ESCALERA",new Vector3(-21,y+2.9f,-1.84f),2.4f,blue,new Vector3(0,180,0),.12f);
+            if(level==0)
+            {
+                Box("Salida01_Jamba",p,new Vector3(-24,y+1.65f,-1.6f),new Vector3(.24f,3.3f,.8f),white);
+                Box("Salida01_Jamba",p,new Vector3(-24,y+1.65f,1.6f),new Vector3(.24f,3.3f,.8f),white);
+                Box("Salida01_Dintel",p,new Vector3(-24,y+2.98f,0),new Vector3(.24f,.64f,2.4f),white);
+            }
+            else Box("Cierre_Oeste_Pasillo",p,new Vector3(-24,y+1.65f,0),new Vector3(.24f,3.3f,4),white);
+
+            var oldSign=p.Find("Hacia_Este");if(oldSign!=null)UnityEngine.Object.DestroyImmediate(oldSign.gameObject);
+            var oldText=p.Find("Hacia_Este_Texto");if(oldText!=null)UnityEngine.Object.DestroyImmediate(oldText.gameObject);
+            Sign("Hacia_Banos",p,"BANOS AL FONDO",new Vector3(15.5f,y+2.65f,0),3.5f,blue,new Vector3(0,90,0),.12f);
+            Box("Banos_Cierre_Extremo",p,new Vector3(24,y+1.65f,0),new Vector3(.24f,3.3f,4),white);
+            Box("Banos_Separacion",p,new Vector3(21,y+1.65f,0),new Vector3(6,3.3f,.20f),white);
+            // Two entrance openings on the end wall, in the order seen while advancing down the corridor.
+            foreach(int side in new[]{-1,1})
+            {
+                var bath=Group(side>0?"Bano_Hombres":"Bano_Mujeres",p);
+                Box("Muro_Acceso",bath,new Vector3(18,y+1.65f,side*5.9f),new Vector3(.20f,3.3f,8.2f),white);
+                Box("Dintel",bath,new Vector3(18,y+2.98f,side*1.05f),new Vector3(.20f,.64f,1.5f),white);
+                Sign("Identificacion",bath,side>0?"HOMBRES":"MUJERES",new Vector3(17.84f,y+2.85f,side*1.05f),1.45f,blue,new Vector3(0,90,0),.11f);
+                LightAt("Luminaria_Bano",bath,new Vector3(21,y+3.1f,side*5),7,1.5f);
+                Box("Lavamanos",bath,new Vector3(22.9f,y+.8f,side*3.5f),new Vector3(1.2f,.2f,1),white);
+                for(int i=0;i<2;i++)Box("Sanitario_"+i,bath,new Vector3(21+i*1.5f,y+.4f,side*8.5f),new Vector3(.65f,.8f,.9f),white);
+            }
+            Box("Banos_Jamba_Central",p,new Vector3(18,y+1.65f,0),new Vector3(.20f,3.3f,.6f),white);
+        }
+        var pb=building.Find("00_PlantaBaja");
+        discard.Clear();
+        foreach(Transform t in pb)
+            if((t.name=="Antepecho"&&t.position.z>0)||
+              ((t.name.StartsWith("Ventanal")||t.name.StartsWith("Marco_"))&&Mathf.Abs(t.position.x-4)<.1f&&t.position.z>9))
+                discard.Add(t.gameObject);
+        foreach(var go in discard)UnityEngine.Object.DestroyImmediate(go);
+        var glassMat=AssetDatabase.LoadAssetAtPath<Material>("Assets/FICCT236/Materials/Vidrio_Azulado.mat");
+        Box("Antepecho_Salida02_A",pb,new Vector3(-10.6f,.48f,10),new Vector3(26.8f,.96f,.22f),white);
+        Box("Antepecho_Salida02_B",pb,new Vector3(14.6f,.48f,10),new Vector3(18.8f,.96f,.22f),white);
+        Box("Ventana_Salida02_A",pb,new Vector3(1.5125f,1.98f,10),new Vector3(2.575f,2.04f,.1f),glassMat);
+        Box("Ventana_Salida02_B",pb,new Vector3(6.4875f,1.98f,10),new Vector3(2.575f,2.04f,.1f),glassMat);
+        Box("Dintel_Salida02",pb,new Vector3(4,2.98f,10),new Vector3(2.4f,.64f,.22f),white);
+        Sign("Salida02",pb,"SALIDA 02 / PATIO",new Vector3(4,2.9f,9.8f),3.5f,green,Vector3.zero,.12f);
+        Sign("Salida02_Acceso",pb,"SALIDA 02: PLANTA BAJA",new Vector3(0,2.65f,1.82f),4,green,Vector3.zero,.10f);
+        Box("Placa_236_Frontal",building,new Vector3(-23.5f,15,-10.3f),new Vector3(.8f,5,.15f),blue,false);
+        Text("Numero_236",building,"2\n3\n6",new Vector3(-23.5f,15,-10.4f),.4f,Color.white,Vector3.zero);
+        var outside=GameObject.Find("Exterior").transform;
+        foreach(var unused in new[]{"Acceso_Oeste","Acceso_Este"}){var obj=outside.Find(unused);if(obj!=null)UnityEngine.Object.DestroyImmediate(obj.gameObject);}
+        outside.Find("Salida01_Principal").position=new Vector3(-26,0,0);
+        outside.Find("Salida02_Emergencia").position=new Vector3(4,0,12);
+        Box("Acera_Principal",outside,new Vector3(-27,-.06f,-6),new Vector3(6,.12f,18),floor);
+        Box("Acera_Posterior",outside,new Vector3(4,-.06f,12),new Vector3(10,.12f,4),floor);
+        Group("Distribucion_Confirmada",building);
+        EditorSceneManager.MarkSceneDirty(SceneManager.GetActiveScene());
     }
 }

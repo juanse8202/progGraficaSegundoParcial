@@ -102,4 +102,14 @@ La escena base `Escenario` se conserva como referencia. Este registro documental
 
 ## Etapa arquitectónica implementada
 
-Ver `../diseno/estructura-modulo236.md` y `../diseno/croquis-modulo236.png`. La escena `FICCT_Modulo236` contiene la estructura inicial de los cinco niveles. Se mantienen como provisionales la distribución de seis aulas por piso, su numeración completa, ambas escaleras y los accesos exteriores. Las notas anteriores conservan el origen y los límites de la evidencia.
+Ver `../diseno/estructura-modulo236.md` y `../diseno/croquis-modulo236.png`. La escena `FICCT_Modulo236` contiene la estructura inicial de los cinco niveles. Se mantienen como provisionales la distribución de seis aulas por piso, su numeración completa, las dimensiones de la escalera única y los accesos exteriores. Las notas anteriores conservan el origen y los límites de la evidencia.
+
+
+## Correcciones confirmadas por Juan tras probar la escena
+
+- Hay **una sola escalera**, en el sector izquierdo mirando de frente la fachada. Su acceso está al costado del pasillo, alineado con la pared y puertas de las aulas; el pasillo sigue libre. Se retiró la segunda escalera provisional.
+- Al fondo de cada piso hay baño de hombres a la izquierda y baño de mujeres a la derecha. En el modelo se interpreta izquierda/derecha al avanzar por el pasillo hacia el fondo. Se colocó un par por nivel, incluida PB; sus medidas siguen siendo aproximadas.
+- Existe **una única biblioteca** en PB, además de caja. La escena contiene exactamente un espacio llamado Biblioteca. No se ha confirmado que ocupe toda PB.
+- Las pizarras van en la pared lateral izquierda al entrar, hacia el fondo, en lugar de ir centradas sobre las ventanas. Se reubicaron y se orientaron los puestos de los laboratorios hacia ellas.
+- Los puntos anteriores sustituyen la propuesta inicial de dos escaleras y baños sin definir. Los croquis actuales muestran una sola escalera.
+- La salida alternativa de PB es una adaptación para cumplir las dos salidas del enunciado; su ubicación posterior no se afirma como dato real.
