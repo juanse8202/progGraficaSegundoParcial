@@ -59,3 +59,15 @@ Implementación reproducible: `ApplyOpenStairsAndPerimeterBenches()` en `FICCT23
 Verificación de esta revisión: rutas 132/132 y 28/28 puntos PASS; prueba de colisión de pared y cinco losas PASS. La baranda abierta del último nivel impide avanzar al hueco. Comprobación de escena: cero muros de portal de escalera, cero respaldos en los descansos superiores, cuatro bancas laterales largas y cero materiales nulos. Escena guardada y fuera de Play. Consola: cero errores y una advertencia de reconexión del propio MCP ('WebSocket is not initialised'); las consultas y pruebas finalizaron correctamente.
 
 El verificador habilita temporalmente la ejecución en segundo plano durante la prueba y restaura el valor previo al terminar. Esto permite comprobar recorridos mientras Codex está en primer plano sin cambiar el comportamiento normal del juego.
+
+## Corrección 2026-12-09: descanso abierto en esquina de planta baja
+
+El usuario confirma que la esquina izquierda, mirando la fachada desde el punto de encuentro frontal, corresponde a un descanso abierto solo en planta baja. Se retiraron los muros laterales de esa esquina y el cierre frontal del sector x=-24 a -12; se mantuvieron las columnas, la franja superior y los cuatro pisos superiores. La geometría y las medidas siguen siendo provisionales.
+
+La biblioteca tiene seis mesas cuadradas claras y 24 sillas azules individuales, sustituyendo el mobiliario con bancas acopladas. Esta cantidad es una propuesta de mobiliario, no un conteo real confirmado.
+
+Verificación mediante MCP: captura exterior de la esquina abierta; SphereCast frontal de radio 0,30 m en x=-14 y -15 libre; 16 muros laterales superiores conservados; escena guardada, fuera de Play; consola sin errores ni advertencias en la consulta final. No se volvió a ejecutar el recorrido completo de cinco niveles en esta revisión.
+
+Pendientes de la revisión arquitectónica anterior: cerrar los accesos laterales y posterior de la biblioteca para dejar únicamente el frontal, resolver la segunda salida sin atravesar la biblioteca y precisar la ubicación/orientación de la escalera. El usuario confirma que la biblioteca está a la derecha de las escaleras mirando desde el frente. Estos pendientes no se presentan como implementados.
+
+Implementación reproducible: ApplySquareLibraryTablesAndBlueChairs() y ApplyOpenGroundFloorRestCorner() en Assets/Editor/FICCT236Builder.cs. Imagen: docs/diseno/ficct236-esquina-pb-abierta.png.

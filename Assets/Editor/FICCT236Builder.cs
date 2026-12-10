@@ -324,7 +324,7 @@ public static class FICCT236Builder
         for(int i=0;i<7;i++)
         foreach(int side in new[]{-1,1})
             Box("Columna_Fachada",building,new Vector3(-24+i*8,9,side*10.17f),new Vector3(.40f,18,.40f),white);
-        Stairwell(-1);Stairwell(1);Outside();ApplyConfirmedFacultyLayout();ApplyCentralLibraryAndRestAreas();ApplyOpenStairsAndPerimeterBenches();
+        Stairwell(-1);Stairwell(1);Outside();ApplyConfirmedFacultyLayout();ApplyCentralLibraryAndRestAreas();ApplyOpenStairsAndPerimeterBenches();ApplySquareLibraryTablesAndBlueChairs();ApplyOpenGroundFloorRestCorner();
 
         var player=new GameObject("Jugador");
         player.layer=7;player.transform.position=new Vector3(0,.05f,0);player.transform.rotation=Quaternion.Euler(0,90,0);
@@ -653,6 +653,71 @@ public static class FICCT236Builder
             for(int i=0;i<=sections;i++)Box(name+"_Poste",stairs,new Vector3(pos.x-width*.5f+width*i/sections,baseY+.55f,pos.z),new Vector3(.06f,1.1f,.06f),metal);
         }
         Group("Escalera_Abierta_Bancas",building);
+        EditorSceneManager.MarkSceneDirty(SceneManager.GetActiveScene());
+    }
+
+    public static void ApplySquareLibraryTablesAndBlueChairs()
+    {
+        if(Application.isPlaying)throw new InvalidOperationException("Exit Play first");
+        var library=GameObject.Find("Biblioteca").transform;
+        if(library.Find("Mobiliario_Biblioteca_Confirmado")!=null)throw new InvalidOperationException("Furniture already corrected");
+        var remove=new List<GameObject>();
+        foreach(Transform t in library)
+            if(t.name=="Mesa_Estudio"||t.name=="Mesa_Pata"||t.name.StartsWith("Banco_Mesa"))remove.Add(t.gameObject);
+        foreach(var go in remove)UnityEngine.Object.DestroyImmediate(go);
+        var tabletop=Mat("Biblioteca_Mesa_Clara",new Color(.87f,.87f,.84f),0,.35f);
+        var chairBlue=Mat("Biblioteca_Silla_Azul",new Color(.025f,.24f,.70f),0,.4f);
+        var support=Mat("Biblioteca_Estructura_Clara",new Color(.72f,.75f,.76f),.25f,.35f);
+        int index=0;
+        foreach(int row in new[]{-1,1})
+        foreach(float x in new[]{-6f,0f,6f})
+        {
+            var table=Group("Mesa_Biblioteca_"+(++index),library);
+            var center=new Vector3(x,0,row*6);
+            Box("Tablero_Cuadrado",table,center+Vector3.up*.76f,new Vector3(1.8f,.12f,1.8f),tabletop);
+            foreach(int sx in new[]{-1,1})
+            foreach(int sz in new[]{-1,1})
+                Box("Pata_Mesa",table,center+new Vector3(sx*.72f,.35f,sz*.72f),new Vector3(.08f,.7f,.08f),support);
+            int seat=0;
+            foreach(var offset in new[]{Vector3.forward,Vector3.back,Vector3.left,Vector3.right})
+            {
+                var chair=Group("Silla_Azul_"+(++seat),table);
+                var pos=center+offset*1.25f;chair.position=pos;
+                Box("Asiento_Azul",chair,pos+Vector3.up*.46f,new Vector3(.48f,.10f,.48f),chairBlue);
+                Box("Respaldo_Azul",chair,pos+new Vector3(0,.84f,-.22f),new Vector3(.48f,.62f,.06f),chairBlue);
+                foreach(int sx in new[]{-1,1})
+                foreach(int sz in new[]{-1,1})
+                    Box("Pata_Silla",chair,pos+new Vector3(sx*.19f,.21f,sz*.18f),new Vector3(.045f,.42f,.045f),support);
+                chair.rotation=Quaternion.LookRotation(-offset);
+            }
+        }
+        Group("Mobiliario_Biblioteca_Confirmado",library);
+        EditorSceneManager.MarkSceneDirty(SceneManager.GetActiveScene());
+    }
+
+    public static void ApplyOpenGroundFloorRestCorner()
+    {
+        if(Application.isPlaying)throw new InvalidOperationException("Exit Play first.");
+        var p=GameObject.Find("00_PlantaBaja").transform;
+        if(p.Find("Descanso_PB_Esquina_Abierta")!=null)return;
+        white=AssetDatabase.LoadAssetAtPath<Material>("Assets/FICCT236/Materials/Hormigon_Claro.mat");
+        glass=AssetDatabase.LoadAssetAtPath<Material>("Assets/FICCT236/Materials/Vidrio_Azulado.mat");
+        metal=AssetDatabase.LoadAssetAtPath<Material>("Assets/FICCT236/Materials/Aluminio.mat");
+        foreach(var r in p.GetComponentsInChildren<MeshRenderer>())
+        {
+            if(r.transform.parent!=p)continue;
+            var b=r.bounds;
+            if((r.name=="Muro_Lateral" && b.center.x < -23) ||
+               (b.center.z < -9.8f && b.center.x < -11.9f && (r.name.StartsWith("Ventanal")||r.name.StartsWith("Marco_"))) ||
+               r.name=="Antepecho_Biblioteca_A")
+                UnityEngine.Object.DestroyImmediate(r.gameObject);
+        }
+        // Keep the library facade from x=-12 onward; the corner to its left is open.
+        Box("Antepecho_Biblioteca_A",p,new Vector3(-4.6f,.48f,-10),new Vector3(14.8f,.96f,.22f),white);
+        Box("Ventanal_Borde_Biblioteca",p,new Vector3(-10.1125f,1.98f,-10),new Vector3(3.775f,2.04f,.1f),glass);
+        Box("Marco_Borde_Biblioteca",p,new Vector3(-10.1125f,2.56f,-9.93f),new Vector3(3.775f,.055f,.05f),metal,false);
+        Box("Marco_Borde_Vertical",p,new Vector3(-11.97f,1.98f,-9.93f),new Vector3(.055f,2.04f,.05f),metal,false);
+        Group("Descanso_PB_Esquina_Abierta",p);
         EditorSceneManager.MarkSceneDirty(SceneManager.GetActiveScene());
     }
 }

@@ -161,3 +161,15 @@ El inventario JSON se actualiza con los siete videos. Los originales permanecen 
 La herramienta web no pudo abrir estos enlaces. No se afirma haber visto los contenidos remotos ni se asigna un video local a un enlace concreto sin verificar esa correspondencia. La revisión visual se hizo sobre los archivos MP4 proporcionados por Juan.
 
 La biblioteca real muestra mobiliario claro y sillas azules: queda registrado para la futura etapa de detalle. Esta corrección cambia los descansos y las escaleras; no presenta el mobiliario provisional actual de biblioteca como réplica final.
+
+## Corrección 2026-12-09: descanso abierto en esquina de planta baja
+
+El usuario confirma que la esquina izquierda, mirando la fachada desde el punto de encuentro frontal, corresponde a un descanso abierto solo en planta baja. Se retiraron los muros laterales de esa esquina y el cierre frontal del sector x=-24 a -12; se mantuvieron las columnas, la franja superior y los cuatro pisos superiores. La geometría y las medidas siguen siendo provisionales.
+
+La biblioteca tiene seis mesas cuadradas claras y 24 sillas azules individuales, sustituyendo el mobiliario con bancas acopladas. Esta cantidad es una propuesta de mobiliario, no un conteo real confirmado.
+
+Verificación mediante MCP: captura exterior de la esquina abierta; SphereCast frontal de radio 0,30 m en x=-14 y -15 libre; 16 muros laterales superiores conservados; escena guardada, fuera de Play; consola sin errores ni advertencias en la consulta final. No se volvió a ejecutar el recorrido completo de cinco niveles en esta revisión.
+
+Pendientes de la revisión arquitectónica anterior: cerrar los accesos laterales y posterior de la biblioteca para dejar únicamente el frontal, resolver la segunda salida sin atravesar la biblioteca y precisar la ubicación/orientación de la escalera. El usuario confirma que la biblioteca está a la derecha de las escaleras mirando desde el frente. Estos pendientes no se presentan como implementados.
+
+Implementación reproducible: ApplySquareLibraryTablesAndBlueChairs() y ApplyOpenGroundFloorRestCorner() en Assets/Editor/FICCT236Builder.cs. Imagen: docs/diseno/ficct236-esquina-pb-abierta.png.
