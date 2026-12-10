@@ -1,0 +1,50 @@
+ETAPA 3 - PRUEBAS PERSONALIZADAS EN PLAY VIA MCP
+Fecha local: 2026-12-09 America/La_Paz
+Proyecto: progGraficaSegundoParcial
+Escena: Assets/Scenes/FICCT_Modulo236.unity
+
+ANTES DE DISTRIBUIR POBLACION:
+PASS Agente real piso 0 -> encuentro; recorrido=24,3m; tiempo=7,3s
+PASS Agente real piso 1 -> encuentro; recorrido=69,9m; tiempo=20,3s
+PASS Agente real piso 2 -> encuentro; recorrido=78,6m; tiempo=23,1s
+PASS Agente real piso 3 -> encuentro; recorrido=92,5m; tiempo=27,2s
+PASS Agente real piso 4 -> encuentro; recorrido=117,8m; tiempo=34,7s
+
+
+JUGADOR (REPETIDO TAMBIEN CON POBLACION PRESENTE):
+finished=True
+PASS Jugador: biblioteca, cinco niveles y salida frontal puntos=69/69 pasos=6467
+PASS Jugador: salida oeste puntos=3/3 pasos=871
+
+
+PRUEBA FINAL DE POBLACION Y ALARMA:
+PASS Poblacion=24
+PASS Apariciones en NavMesh=24
+PASS Alarma inicialmente inactiva
+PASS Actividad normal: movidos=12 quietos/estudiando=12
+PASS Velocidades evacuacion=1,4..2,2
+PASS Transicion alarma=24
+PASS Encuentro=23/23 tiempo=87,6s
+PASS Desorientado detenido esperando guia=1
+PASS SinRuta=0 atascados=0
+PASS Salidas usadas: oeste=12 frontal=11
+PASS Activacion repetida idempotente
+PASS Destino invalido: detenido sin reintentos infinitos
+PASS Coordenadas no finitas con agente activo: solicitud rechazada
+PASS Agente deshabilitado: solicitud rechazada
+
+
+SONDA ADICIONAL DE REINTENTOS:
+state=SinRuta retries=3 reason=Ruta no disponible; agotados 3 reintentos stopped=False
+El indicador isStopped no se usa como criterio de esta sonda: ResetPath borra el recorrido. Se verificaron el estado terminal SinRuta, los tres reintentos y ausencia de solicitudes posteriores.
+
+RECARGA DE ESCENA:
+24 NPC conservados; alarma inactiva; rutas completas 5/5; NavMeshData persistente.
+Scripts faltantes=0; materiales nulos=0. Pruebas: errores=0, advertencias=0. Tras recarga final de scripts: errores=0 y dos avisos de reconexion WebSocket del propio MCP.
+Guardada fuera de Play.
+
+LIMITES:
+No se ejecuto Unity Test Framework. Se usaron verificadores automatizados propios y llamadas MCP.
+Los tiempos son de simulacion; el verificador usa temporalmente escala6 y la restaura.
+Revision visual: 23 NPC presentes en la plataforma de encuentro.
+Revision manual de comodidad a1x, estetica y guia/rescates pendiente.

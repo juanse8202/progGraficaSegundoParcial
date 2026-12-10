@@ -208,3 +208,9 @@ Se inspeccionaron capturas mediante MCP. Tras invertir la escalera pasaron 112 c
 Estas comprobaciones no equivalen a un recorrido completo nuevo con el CharacterController ni a pruebas de NavMesh. Los informes anteriores de rutas completas corresponden a geometría previa: deberán repetirse sobre la distribución actual antes de poblar el edificio. NavMesh, NPC y evacuación siguen pendientes de la etapa 3. Las dimensiones son decisiones de modelado basadas en las correcciones del usuario, no medidas certificadas.
 
 Los cambios recientes se aplicaron directamente a la escena mediante MCP y ProBuilder. Los métodos históricos de `FICCT236Builder.cs` no reproducen esta revisión: no regenerar el edificio con ellos sin incorporar primero estas modificaciones. Los respaldos y capturas de trabajo se conservan localmente y se excluyen de Git.
+
+## Etapa 3 implementada: navegacion, poblacion y evacuacion
+
+Las notas anteriores que indicaban NavMesh y NPC pendientes son historicas. La escena actual incluye un NavMesh persistente, 24 NPC, actividad normal, alarma provisional F8, 23 evacuados y una persona desorientada esperando guia. Se conservaron las correcciones arquitectonicas; no se modifico geometria para resolver la navegacion.
+
+Detalle, supuestos, menus y limites: consultar docs/diseno/etapa3-poblacion-evacuacion.md desde la raiz del repositorio. Evidencias: docs/diseno/verificacion-etapa3.txt. No se implementaron aun rescates, incendio ni resultados.
