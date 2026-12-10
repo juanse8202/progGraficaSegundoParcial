@@ -113,3 +113,13 @@ Ver `../diseno/estructura-modulo236.md` y `../diseno/croquis-modulo236.png`. La 
 - Las pizarras van en la pared lateral izquierda al entrar, hacia el fondo, en lugar de ir centradas sobre las ventanas. Se reubicaron y se orientaron los puestos de los laboratorios hacia ellas.
 - Los puntos anteriores sustituyen la propuesta inicial de dos escaleras y baños sin definir. Los croquis actuales muestran una sola escalera.
 - La salida alternativa de PB es una adaptación para cumplir las dos salidas del enunciado; su ubicación posterior no se afirma como dato real.
+
+
+## Corrección posterior: biblioteca central y descansos abiertos
+
+- En PB no hay un pasillo independiente: la biblioteca es un espacio grande en el medio. A la izquierda hay bancas de descanso y el acceso a la escalera única.
+- Los pisos superiores requieren mayor amplitud de circulación; se adoptaron 6 m provisionalmente, sin afirmar que sea la medida real.
+- Entre el baño de hombres y el de mujeres, al fondo, está el depósito de limpieza. Se representó uno por nivel; medidas y ubicación exacta se deben medir.
+- En los pisos 1 y 2, el último espacio a la izquierda antes de los baños no es aula: es una zona abierta de descanso/estudio con bancas y mesas. Se retiraron los rótulos provisionales Aula 16 y Aula 26. No se renumeran las otras aulas sin evidencia.
+- Caja se conserva según la referencia anterior, con posición provisional. La biblioteca central y el descanso de PB sustituyen los espacios de reserva y la antigua distribución con pasillo de PB.
+- Los esquemas anteriores con pasillo en PB o Aula 16/26 ya no son la distribución vigente. Ver el croquis actualizado.

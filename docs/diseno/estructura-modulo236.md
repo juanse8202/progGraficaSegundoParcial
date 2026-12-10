@@ -1,47 +1,45 @@
-# Módulo 236: estructura corregida
+# Módulo 236: biblioteca central, descansos y circulación
 
-Fecha: 9 de diciembre de 2026. Escena: `Assets/Scenes/FICCT_Modulo236.unity`.
+Escena: `Assets/Scenes/FICCT_Modulo236.unity`. Registro: 9 de diciembre de 2026.
 
-## Distribución actual
+## Distribución vigente
 
-- Cinco niveles: PB y cuatro pisos superiores. Biblioteca única y caja en PB; seis aulas provisionales por nivel en pisos 1–3; cuatro laboratorios en el piso 4.
-- Una sola escalera en la parte frontal izquierda: ocupa x=-24..-18 m, z=-9..-2 m. Su entrada x=-21, z=-2 m queda alineada con las puertas de las aulas. El pasillo x=-24..18, z=-2..2 m queda libre.
-- Se abrieron huecos reales en las losas de pisos 1–4 para el núcleo de escalera. Se conservan descansos, barandas y protección del hueco del último nivel.
-- Baños al fondo, x=18..24 m: hombres en el lado +Z (izquierda al avanzar por el pasillo), mujeres en el lado -Z (derecha). Un par por nivel: diez espacios en total. Medidas, equipamiento y posición exacta son aproximados.
-- Una única Biblioteca en PB junto a Caja; otros espacios de PB siguen rotulados como reserva, no como bibliotecas adicionales.
-- Pizarras en la pared izquierda al entrar, hacia el fondo; se reorientaron las mesas, sillas y pantallas de los cuatro laboratorios para mirar hacia ellas.
-- Salida 01 principal en el extremo izquierdo de PB. Salida 02 posterior en PB, pasando por un espacio de reserva: adaptación del juego para el requisito de dos salidas. Ambas llevan al patio y al punto de encuentro; no existe una segunda escalera.
+- Cinco niveles: PB y cuatro pisos superiores. Una escalera lateral, dentro del sector izquierdo de la fachada.
+- **PB sin pasillo independiente:** biblioteca grande y única en el centro, espacio abierto con bancas a la izquierda y acceso a la escalera desde ese lado. Se eliminaron los espacios de reserva de PB. Caja permanece en un sector derecho provisional.
+- Biblioteca adoptada de 24 × 20 m, con estanterías y seis mesas de estudio con bancas, acceso frontal y accesos laterales amplios. Se comprobó que las estanterías no bloqueen las entradas.
+- Pisos superiores con pasillo ampliado de 4 a **6 m provisionales**. Se desplazaron tabiques, marcos, señales y acceso de escalera para mantener el paso libre; las aulas reducen ligeramente su profundidad.
+- Pisos 1 y 2: descanso abierto con bancas y mesas en el último sector izquierdo antes de los baños, sustituyendo las aulas provisionales 16 y 26. Quedan cinco aulas de diseño en cada uno; el piso 3 conserva seis. Total provisional: 16 aulas. Piso 4: cuatro laboratorios.
+- Al fondo de cada nivel: hombres a la izquierda, depósito de limpieza en el centro y mujeres a la derecha, interpretados al avanzar por el pasillo/área de acceso. No se afirma una medida exacta de los depósitos.
+- Pizarras en la pared izquierda al entrar, hacia el fondo; puestos de laboratorio orientados hacia ellas.
+- La salida principal sirve al acceso izquierdo de PB. La puerta posterior de la biblioteca se conserva como salida alternativa de juego al patio y punto de encuentro. Su condición real debe confirmarse.
 
-![Croquis corregido](croquis-modulo236.png)
+![Distribución vigente](croquis-modulo236.png)
 
-## Medidas provisionales
+## Medidas adoptadas y límites
 
-El edificio principal mide 48 × 20 m. Altura entre niveles: 3,60 m; pisos en y=0/3,60/7,20/10,80/14,40 m. Losa de 0,24 m; pasillo de 4 m; puerta típica de aula de 2,20 m de ancho libre. Escalera de dos tramos, 2,10 m de ancho, veinte peldaños de 0,18 × 0,30 m por desnivel. El terreno mide 96 × 76 m y el punto de encuentro 10 × 8 m.
+Bloque de 48 × 20 m; niveles a 0/3,60/7,20/10,80/14,40 m; losas de 0,24 m. Biblioteca central entre x=-12..12 m; descanso izquierdo x=-24..-12 m, compartiendo el sector frontal con la escalera. Caja a la derecha en posición provisional. Pasillos superiores entre z=-3..3 m.
 
-La incorporación de escalera y baños redujo las aulas y laboratorios contiguos: sus medidas ya no son uniformes. El número de aulas, su numeración completa, las dimensiones, la distribución de caja/biblioteca y las salidas necesitan cotejo con un plano o mediciones. Este modelo no es un plan oficial de evacuación.
+Escalera: doble tramo, 2,10 m de ancho, 0,18 m de contrahuella y 0,30 m de huella. Descansos y huecos de losa se conservaron. Depósito central entre baños: 1,80 m de ancho nominal, con acceso libre de 1,20 m.
+
+Todas estas dimensiones son estimaciones del modelo, no mediciones del edificio ni un plano oficial de evacuación. La ubicación concreta de caja, el número total de aulas, los accesos y mobiliario requieren cotejo con el módulo real.
 
 ## Archivos y controles
 
-- `Assets/Editor/FICCT236Builder.cs`: generador ProBuilder; la corrección confirmada se aplica mediante `ApplyConfirmedFacultyLayout`. Se rechaza aplicarla dos veces y se evita sobrescribir una escena existente desde el menú de construcción.
-- `Assets/Scripts/FICCT/Modulo236Recorrido.cs`: controles auxiliares, recuperación y comprobación física de rutas. La verificación se inicia explícitamente mediante `IniciarVerificacion()` en Play; no se ejecuta al jugar normalmente.
-- `Assets/Scripts/FICCT/FICCTWorldText.cs` y material WorldText: carteles con profundidad y atlas dinámico de fuente.
-- WASD: caminar; ratón: mirar; Shift: correr; R: volver al inicio. Se conserva el controlador de primera persona original.
-- Se conservaron las escenas `Escenario` y `GetStarted_Scene`.
+- `Assets/Editor/FICCT236Builder.cs`: construcción ProBuilder y correcciones mediante `ApplyConfirmedFacultyLayout` y `ApplyCentralLibraryAndRestAreas`; cada corrección tiene protección contra doble aplicación. El menú no sobrescribe una escena existente.
+- `Assets/Scripts/FICCT/Modulo236Recorrido.cs`: orientación, recuperación y pruebas físicas explícitas. WASD, ratón, Shift para correr, R para volver al descanso izquierdo de PB.
+- `Assets/Scripts/FICCT/FICCTWorldText.cs`: soporte del atlas para carteles con profundidad.
+- Se conservan las escenas anteriores, sin modificar su geometría.
 
-## Verificación de la corrección
+## Verificación
 
-- Ruta A: PB, ascenso por la escalera única, sala por piso y baños de hombres/mujeres en los pisos superiores, descenso y salida principal al punto de encuentro: **109/109 puntos PASS**.
-- Ruta B: laboratorio del piso 4, descenso por la misma escalera y salida posterior de PB al punto de encuentro: **28/28 puntos PASS**.
-- Se usa el CharacterController real y pequeños movimientos con colisión. Solo se teletransporta para preparar cada prueba, nunca para superar un tramo de la ruta.
-- Pared de pasillo bloquea el movimiento y hay soporte en las cinco losas: PASS.
-- Conteo final: una escalera, una biblioteca, diez baños, 28 pizarras; 1.291 GameObjects, 1.111 mallas ProBuilder, ninguna malla vacía y 674 colliders.
-- Informe vigente: `verificacion-recorridos.txt`. Las capturas de esta carpeta corresponden a la distribución corregida; sustituyen las anteriores con dos escaleras.
+El informe actual está en `verificacion-recorridos.txt`. Las rutas usan el CharacterController real, sin teletransporte entre puntos; solo se prepara la posición inicial de cada prueba.
 
-Queda pendiente la revisión manual del usuario sobre semejanza, proporciones, comodidad de giro y exactitud de los recorridos. Las pruebas automáticas no recorren cada aula ni todas las posiciones posibles.
+- Ruta A: descanso de PB, entrada lateral y frontal de biblioteca, ascenso por escalera única, aulas/laboratorio, descansos de pisos 1 y 2, depósitos y baños de pisos superiores, descenso y salida principal al punto de encuentro.
+- Ruta B: laboratorio del cuarto piso, descenso, ingreso lateral de biblioteca y salida posterior de PB al patio.
+- Sonda de colisión contra el cerramiento de biblioteca y comprobación de soporte en las cinco losas.
+- Capturas: biblioteca, descanso PB, descanso piso 1, baños/limpieza y circulación ampliada.
 
-## Siguiente etapa
+Queda pendiente la revisión manual de proporciones, semejanza y comodidad por el usuario. No se ha probado cada posición posible ni cada aula. NPC, rescates e incendio continúan fuera del alcance de esta etapa.
 
-Confirmar los ajustes arquitectónicos con el usuario y después preparar NavMesh y un agente de prueba. Aún no se implementan población, rescates, propagación ni resultados.
-
-Consola de la revisión final: cero errores; una advertencia de reconexión de MCP for Unity ('WebSocket is not initialised') tras recargar scripts. Las consultas MCP y la validación de escena completaron correctamente.
+Resultado final: ruta A 132/132 puntos PASS; ruta B 28/28 PASS; pared de biblioteca bloquea correctamente; soporte en las cinco losas. Una biblioteca, cinco depósitos de limpieza y 16 aulas provisionales. Mallas ProBuilder: 1.228, ninguna vacía. Validación de escena sin incidencias; consola final sin errores ni advertencias. Escena guardada y fuera de Play.
 

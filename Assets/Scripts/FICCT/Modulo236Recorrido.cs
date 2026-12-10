@@ -6,7 +6,7 @@ using UnityEngine.InputSystem;
 /// <summary>Orientation and recovery for the architectural prototype. No emergency gameplay.</summary>
 public sealed class Modulo236Recorrido : MonoBehaviour
 {
-    public Vector3 puntoInicio = new Vector3(0, .05f, 0);
+    public Vector3 puntoInicio = new Vector3(-18, .05f, 0);
     public bool verificando;
     public bool verificacionTerminada;
     [TextArea] public string resultadoVerificacion;
@@ -61,51 +61,62 @@ public sealed class Modulo236Recorrido : MonoBehaviour
     {
         verificando=true;verificacionTerminada=false;resultadoVerificacion="";evidencias.Clear();
         movimiento.enabled=false;bool ok=true;Reubicar(puntoInicio);
-        var ruta=new List<Vector3>{new Vector3(0,0,-6),new Vector3(0,0,-1),
-            new Vector3(-21,0,-1),new Vector3(-21,0,-3),new Vector3(-22.5f,0,-3)};
+        var ruta=new List<Vector3>{
+            new Vector3(-18,0,6),new Vector3(-18,0,0),new Vector3(-10,0,0),
+            new Vector3(4,0,0),new Vector3(4,0,-12),new Vector3(4,0,0),
+            new Vector3(-18,0,0),new Vector3(-21,0,0),
+            new Vector3(-21,0,-3.65f),new Vector3(-22.5f,0,-3.65f)};
         for(int piso=0;piso<4;piso++)
         {
             float y=piso*3.6f;
             ruta.Add(new Vector3(-22.5f,y+1.8f,-7.9f));
             ruta.Add(new Vector3(-19.5f,y+1.8f,-7.9f));
-            ruta.Add(new Vector3(-19.5f,y+3.6f,-3));
-            ruta.Add(new Vector3(-21,y+3.6f,-3));
+            ruta.Add(new Vector3(-19.5f,y+3.6f,-3.65f));
+            ruta.Add(new Vector3(-21,y+3.6f,-3.65f));
             ruta.Add(new Vector3(-21,y+3.6f,-1));
             float puerta=piso==3?9:0;
             ruta.Add(new Vector3(puerta,y+3.6f,-1));
             ruta.Add(new Vector3(puerta,y+3.6f,piso==3?-4:-6));
             ruta.Add(new Vector3(puerta,y+3.6f,-1));
+            if(piso<2){
+                ruta.Add(new Vector3(13,y+3.6f,0));
+                ruta.Add(new Vector3(13,y+3.6f,6));
+                ruta.Add(new Vector3(13,y+3.6f,0));
+            }
+            ruta.Add(new Vector3(16,y+3.6f,0));
+            ruta.Add(new Vector3(20,y+3.6f,0));
+            ruta.Add(new Vector3(16,y+3.6f,0));
             foreach(int lado in new[]{-1,1})
             {
-                ruta.Add(new Vector3(16,y+3.6f,lado*1.05f));
-                ruta.Add(new Vector3(20,y+3.6f,lado*1.05f));
+                ruta.Add(new Vector3(16,y+3.6f,lado*2.1f));
+                ruta.Add(new Vector3(20,y+3.6f,lado*2.1f));
                 ruta.Add(new Vector3(20,y+3.6f,lado*5));
-                ruta.Add(new Vector3(20,y+3.6f,lado*1.05f));
-                ruta.Add(new Vector3(16,y+3.6f,lado*1.05f));
+                ruta.Add(new Vector3(20,y+3.6f,lado*2.1f));
+                ruta.Add(new Vector3(16,y+3.6f,lado*2.1f));
             }
             ruta.Add(new Vector3(-21,y+3.6f,-1));
-            ruta.Add(new Vector3(-21,y+3.6f,-3));
-            if(piso<3)ruta.Add(new Vector3(-22.5f,y+3.6f,-3));
+            ruta.Add(new Vector3(-21,y+3.6f,-3.65f));
+            if(piso<3)ruta.Add(new Vector3(-22.5f,y+3.6f,-3.65f));
         }
-        ruta.Add(new Vector3(-19.5f,14.4f,-3));
+        ruta.Add(new Vector3(-19.5f,14.4f,-3.65f));
         AgregarBajada(ruta);
-        ruta.Add(new Vector3(-21,0,-3));ruta.Add(new Vector3(-21,0,0));
+        ruta.Add(new Vector3(-21,0,-3.65f));ruta.Add(new Vector3(-21,0,0));
         ruta.Add(new Vector3(-27,0,0));ruta.Add(new Vector3(-27,0,-23));ruta.Add(new Vector3(0,0,-23));
-        yield return Seguir(ruta,"A: cinco niveles, salas, banos, escalera unica y salida principal",success=>ok&=success);
+        yield return Seguir(ruta,"A: biblioteca, descansos, limpieza, banos y escalera unica hasta salida principal",success=>ok&=success);
 
         Reubicar(new Vector3(9,14.45f,-4));
         ruta=new List<Vector3>{new Vector3(9,14.4f,-1),new Vector3(-21,14.4f,-1),
-            new Vector3(-21,14.4f,-3),new Vector3(-19.5f,14.4f,-3)};
+            new Vector3(-21,14.4f,-3.65f),new Vector3(-19.5f,14.4f,-3.65f)};
         AgregarBajada(ruta);
-        ruta.Add(new Vector3(-21,0,-3));ruta.Add(new Vector3(-21,0,-1));
-        ruta.Add(new Vector3(0,0,-1));ruta.Add(new Vector3(0,0,6));
-        ruta.Add(new Vector3(4,0,6));ruta.Add(new Vector3(4,0,13));
+        ruta.Add(new Vector3(-21,0,-3.65f));ruta.Add(new Vector3(-21,0,-1));
+        ruta.Add(new Vector3(-18,0,0));ruta.Add(new Vector3(-10,0,0));
+        ruta.Add(new Vector3(4,0,0));ruta.Add(new Vector3(4,0,13));
         ruta.Add(new Vector3(27,0,13));ruta.Add(new Vector3(27,0,-23));ruta.Add(new Vector3(0,0,-23));
         yield return Seguir(ruta,"B: laboratorio, misma escalera y salida alternativa PB",success=>ok&=success);
-        Reubicar(new Vector3(4,.05f,-1));
-        for(int i=0;i<45;i++)cc.Move(new Vector3(0,-.12f,-.10f));
-        bool pared=transform.position.z>-2;ok&=pared;
-        evidencias.Add("Colision contra pared: "+pared+"; z="+transform.position.z.ToString("F2"));
+        Reubicar(new Vector3(-13,.05f,5));
+        for(int i=0;i<45;i++)cc.Move(new Vector3(.10f,-.12f,0));
+        bool pared=transform.position.x< -12.2f;ok&=pared;
+        evidencias.Add("Colision contra pared: "+pared+"; x="+transform.position.x.ToString("F2"));
         int soportes=0;
         for(int piso=0;piso<5;piso++)
         {
@@ -126,8 +137,8 @@ public sealed class Modulo236Recorrido : MonoBehaviour
             float y=piso*3.6f;
             ruta.Add(new Vector3(-19.5f,y-1.8f,-7.9f));
             ruta.Add(new Vector3(-22.5f,y-1.8f,-7.9f));
-            ruta.Add(new Vector3(-22.5f,y-3.6f,-3));
-            if(piso>1)ruta.Add(new Vector3(-19.5f,y-3.6f,-3));
+            ruta.Add(new Vector3(-22.5f,y-3.6f,-3.65f));
+            if(piso>1)ruta.Add(new Vector3(-19.5f,y-3.6f,-3.65f));
         }
     }
 

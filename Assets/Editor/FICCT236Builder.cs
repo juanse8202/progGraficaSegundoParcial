@@ -324,7 +324,7 @@ public static class FICCT236Builder
         for(int i=0;i<7;i++)
         foreach(int side in new[]{-1,1})
             Box("Columna_Fachada",building,new Vector3(-24+i*8,9,side*10.17f),new Vector3(.40f,18,.40f),white);
-        Stairwell(-1);Stairwell(1);Outside();ApplyConfirmedFacultyLayout();
+        Stairwell(-1);Stairwell(1);Outside();ApplyConfirmedFacultyLayout();ApplyCentralLibraryAndRestAreas();
 
         var player=new GameObject("Jugador");
         player.layer=7;player.transform.position=new Vector3(0,.05f,0);player.transform.rotation=Quaternion.Euler(0,90,0);
@@ -340,7 +340,7 @@ public static class FICCT236Builder
         EditorUtility.CopySerialized(sourcePlayer.GetComponent<ControladorPrimeraPersona>(),controller);
         var config=new SerializedObject(controller);
         config.FindProperty("camara").objectReferenceValue=camera.transform;config.ApplyModifiedPropertiesWithoutUndo();
-        player.AddComponent<Modulo236Recorrido>();
+        player.AddComponent<Modulo236Recorrido>().puntoInicio=new Vector3(-18,.05f,0);player.transform.position=new Vector3(-18,.05f,0);GameObject.Find("PuntoInicio").transform.position=player.transform.position;
         var lightGo=new GameObject("Sol");
         var sun=lightGo.AddComponent<Light>();sun.type=LightType.Directional;sun.intensity=1.4f;sun.shadows=LightShadows.Soft;
         lightGo.transform.rotation=Quaternion.Euler(45,-30,0);
@@ -462,6 +462,136 @@ public static class FICCT236Builder
         Box("Acera_Principal",outside,new Vector3(-27,-.06f,-6),new Vector3(6,.12f,18),floor);
         Box("Acera_Posterior",outside,new Vector3(4,-.06f,12),new Vector3(10,.12f,4),floor);
         Group("Distribucion_Confirmada",building);
+        EditorSceneManager.MarkSceneDirty(SceneManager.GetActiveScene());
+    }
+
+    static void Bench(Transform parent,string name,Vector3 pos,float width=3)
+    {
+        Box(name+"_Asiento",parent,pos+Vector3.up*.45f,new Vector3(width,.12f,.55f),wood);
+        Box(name+"_Respaldo",parent,pos+new Vector3(0,.8f,.25f),new Vector3(width,.7f,.10f),wood);
+        foreach(int side in new[]{-1,1})Box(name+"_Pata",parent,pos+new Vector3(side*(width*.5f-.25f),.20f,0),new Vector3(.12f,.4f,.5f),metal);
+    }
+
+    static void StudyTable(Transform parent,Vector3 pos)
+    {
+        Box("Mesa_Estudio",parent,pos+Vector3.up*.76f,new Vector3(3,.12f,1.2f),wood);
+        foreach(int side in new[]{-1,1})Box("Mesa_Pata",parent,pos+new Vector3(side*1.25f,.36f,0),new Vector3(.12f,.72f,.9f),metal);
+        Bench(parent,"Banco_Mesa_A",pos+new Vector3(0,0,-1.1f),2.8f);
+        Bench(parent,"Banco_Mesa_B",pos+new Vector3(0,0,1.1f),2.8f);
+    }
+
+    public static void ApplyCentralLibraryAndRestAreas()
+    {
+        if(Application.isPlaying)throw new InvalidOperationException("Exit Play first");
+        building=GameObject.Find("FICCT_Modulo236").transform;
+        if(building.Find("Biblioteca_Central_Confirmada")!=null)throw new InvalidOperationException("Correction already applied");
+        font=Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+        fontMaterial=AssetDatabase.LoadAssetAtPath<Material>("Assets/FICCT236/Materials/WorldText.mat");
+        white=AssetDatabase.LoadAssetAtPath<Material>("Assets/FICCT236/Materials/Hormigon_Claro.mat");
+        floor=AssetDatabase.LoadAssetAtPath<Material>("Assets/FICCT236/Materials/Loseta_Clara.mat");
+        metal=AssetDatabase.LoadAssetAtPath<Material>("Assets/FICCT236/Materials/Aluminio.mat");
+        blue=AssetDatabase.LoadAssetAtPath<Material>("Assets/FICCT236/Materials/Azul_FICCT.mat");
+        green=AssetDatabase.LoadAssetAtPath<Material>("Assets/FICCT236/Materials/Verde_Salida.mat");
+        wood=AssetDatabase.LoadAssetAtPath<Material>("Assets/FICCT236/Materials/Madera.mat");
+        for(int level=0;level<5;level++)
+        {
+            float y=level*3.6f;
+            var p=building.Find(level==0?"00_PlantaBaja":"0"+level+"_Piso");
+            if(level>0)
+            {
+                foreach(Transform room in p)
+                    if(room.name.StartsWith("Aula_")||room.name.StartsWith("Laboratorio_"))
+                        foreach(Transform item in room)
+                            if(item.name.StartsWith("Tabique_")||item.name=="Dintel_Puerta"||item.name=="Marco_A"||item.name=="Marco_B"||item.name.StartsWith("Identificacion"))
+                                item.position+=Vector3.forward*(item.position.z>0?1:-1);
+                foreach(Transform t in p)
+                {
+                    if(t.name=="Nivel")t.position=new Vector3(t.position.x,t.position.y,2.82f);
+                    if(t.name=="Division_Aulas"||t.name=="Division_Laboratorios"||t.name=="Division_Escalera_Aula")
+                    {t.position=new Vector3(t.position.x,t.position.y,Mathf.Sign(t.position.z)*6.5f);t.localScale=new Vector3(1,1,7f/8f);}
+                }
+                if(level==1||level==2)
+                {
+                    var room=p.Find("Aula_"+(level*10+6));UnityEngine.Object.DestroyImmediate(room.gameObject);
+                    var rest=Group("Descanso_Estudio",p);
+                    Bench(rest,"Banco_Posterior",new Vector3(13,y,9.1f),6);
+                    StudyTable(rest,new Vector3(10.5f,y,6));
+                    StudyTable(rest,new Vector3(15.7f,y,6));
+                    Sign("Zona_Descanso",rest,"DESCANSO / ESTUDIO",new Vector3(13,y+2.6f,9.8f),5,blue,Vector3.zero,.15f);
+                    LightAt("Luz_Descanso",rest,new Vector3(13,y+3.1f,6),9,2);
+                }
+            }
+            // Align stair access with the wider circulation line, leaving the stair itself unchanged.
+            foreach(Transform t in p)
+            {
+                if(t.name.StartsWith("Acceso_Escalera")||t.name=="Dintel_Escalera")t.position+=Vector3.back;
+                if(level==0&&t.name=="Division_Escalera_Aula"){t.position+=Vector3.back*.5f;t.localScale=new Vector3(1,1,7f/8f);}
+            }
+            var old=p.Find("Banos_Separacion");if(old!=null)UnityEngine.Object.DestroyImmediate(old.gameObject);
+            old=p.Find("Banos_Jamba_Central");if(old!=null)UnityEngine.Object.DestroyImmediate(old.gameObject);
+            foreach(int side in new[]{-1,1})
+            {
+                var bath=p.Find(side>0?"Bano_Hombres":"Bano_Mujeres");
+                var remove=new List<GameObject>();
+                foreach(Transform t in bath)if(t.name=="Muro_Acceso"||t.name=="Dintel"||t.name.StartsWith("Identificacion"))remove.Add(t.gameObject);
+                foreach(var go in remove)UnityEngine.Object.DestroyImmediate(go);
+                Box("Muro_Acceso",bath,new Vector3(18,y+1.65f,side*6.425f),new Vector3(.20f,3.3f,7.15f),white);
+                Box("Dintel",bath,new Vector3(18,y+2.98f,side*2.1f),new Vector3(.20f,.64f,1.5f),white);
+                Sign("Identificacion",bath,side>0?"HOMBRES":"MUJERES",new Vector3(17.84f,y+2.85f,side*2.1f),1.45f,blue,new Vector3(0,90,0),.11f);
+                Box("Jamba_Interior",bath,new Vector3(18,y+1.65f,side*.975f),new Vector3(.20f,3.3f,.75f),white);
+                Box("Separacion_Limpieza",bath,new Vector3(21,y+1.65f,side*.9f),new Vector3(6,3.3f,.18f),white);
+            }
+            var clean=Group("Deposito_Limpieza",p);
+            Box("Dintel_Deposito",clean,new Vector3(18,y+2.8f,0),new Vector3(.2f,1,1.2f),white);
+            Sign("Cartel_Limpieza",clean,"LIMPIEZA",new Vector3(17.84f,y+2.75f,0),1.2f,blue,new Vector3(0,90,0),.10f);
+            Box("Estanteria",clean,new Vector3(23,y+1,0),new Vector3(.5f,2,1.3f),metal);
+            for(int i=0;i<3;i++)Box("Suministros_"+i,clean,new Vector3(22.5f,y+.25f+i*.55f,.25f),new Vector3(.4f,.35f,.4f),blue);
+        }
+
+        var pb=building.Find("00_PlantaBaja");
+        var discard=new List<GameObject>();
+        foreach(Transform t in pb)
+            if(t.name.StartsWith("Reserva_PB")||t.name=="Biblioteca"||t.name=="Caja"||t.name=="Division_Aulas"||
+               t.name.StartsWith("Pasillo_")||t.name=="Nivel"||t.name.StartsWith("Salida02_Acceso"))
+                discard.Add(t.gameObject);
+        foreach(var go in discard)UnityEngine.Object.DestroyImmediate(go);
+
+        var library=Group("Biblioteca",pb);
+        foreach(int side in new[]{-1,1})
+        {
+            foreach(int zside in new[]{-1,1})Box("Cerramiento_Biblioteca",library,new Vector3(side*12,1.65f,zside*5.75f),new Vector3(.20f,3.3f,8.5f),white);
+            Box("Dintel_Biblioteca",library,new Vector3(side*12,2.98f,0),new Vector3(.20f,.64f,3),white);
+            Sign("Acceso_Biblioteca",library,"BIBLIOTECA",new Vector3(side*12-side*.16f,2.85f,0),3,blue,new Vector3(0,side>0?90:-90,0),.15f);
+            Sign("Biblioteca_Acceso_Exterior",library,"BIBLIOTECA",new Vector3(side*12+side*.16f,2.85f,0),3,blue,new Vector3(0,side>0?-90:90,0),.15f);
+            for(int shelf=0;shelf<3;shelf++)Box("Estanteria",library,new Vector3(side*10.8f,1.1f,shelf==1?3.3f:-6+shelf*6),new Vector3(.7f,2.2f,2.5f),wood);
+        }
+        foreach(int zside in new[]{-1,1})
+        foreach(float x in new[]{-6f,0f,6f})
+        {StudyTable(library,new Vector3(x,0,zside*6));LightAt("Luz_Biblioteca",library,new Vector3(x,3.1f,zside*5),10,1.5f);}
+        var restPB=Group("Descanso_PlantaBaja",pb);
+        Bench(restPB,"Banco_1",new Vector3(-15,0,8.7f),4);
+        Bench(restPB,"Banco_2",new Vector3(-21,0,8.7f),4);
+        Bench(restPB,"Banco_3",new Vector3(-15,0,4.8f),4);
+        LightAt("Luz_Descanso_PB",restPB,new Vector3(-18,3.1f,5),12,2);
+        Sign("Descanso_PB",restPB,"DESCANSO / ACCESO ESCALERA",new Vector3(-18,2.6f,9.8f),7,blue,Vector3.zero,.14f);
+        var cash=Group("Caja",pb);
+        Box("Mostrador",cash,new Vector3(15,.55f,-6.5f),new Vector3(4,1.1f,1),wood);
+        Sign("Caja_Identificacion",cash,"CAJA",new Vector3(15,2.5f,-9.7f),3,blue,new Vector3(0,180,0),.17f);
+        LightAt("Luz_Caja",cash,new Vector3(15,3.1f,-5),8,1.5f);
+        // Library entrance on the photographed front facade; clear passage, no opaque window across it.
+        discard.Clear();
+        foreach(Transform t in pb)
+            if((t.name=="Antepecho"&&t.position.z<0)||((t.name.StartsWith("Ventanal")||t.name.StartsWith("Marco_"))&&Mathf.Abs(t.position.x-4)<.1f&&t.position.z< -9))
+                discard.Add(t.gameObject);
+        foreach(var go in discard)UnityEngine.Object.DestroyImmediate(go);
+        var glassMat=AssetDatabase.LoadAssetAtPath<Material>("Assets/FICCT236/Materials/Vidrio_Azulado.mat");
+        Box("Antepecho_Biblioteca_A",pb,new Vector3(-10.6f,.48f,-10),new Vector3(26.8f,.96f,.22f),white);
+        Box("Antepecho_Biblioteca_B",pb,new Vector3(14.6f,.48f,-10),new Vector3(18.8f,.96f,.22f),white);
+        Box("Ventana_Biblioteca_A",pb,new Vector3(1.5125f,1.98f,-10),new Vector3(2.575f,2.04f,.1f),glassMat);
+        Box("Ventana_Biblioteca_B",pb,new Vector3(6.4875f,1.98f,-10),new Vector3(2.575f,2.04f,.1f),glassMat);
+        Box("Dintel_Entrada_Biblioteca",pb,new Vector3(4,2.98f,-10),new Vector3(2.4f,.64f,.22f),white);
+        Sign("Biblioteca_Fachada",pb,"BIBLIOTECA FICCT",new Vector3(4,2.95f,-10.20f),5,blue,Vector3.zero,.18f);
+        Group("Biblioteca_Central_Confirmada",building);
         EditorSceneManager.MarkSceneDirty(SceneManager.GetActiveScene());
     }
 }
