@@ -188,3 +188,23 @@ Salida alternativa del prototipo en el frente del descanso x=-18, z=-11, separad
 Verificación mediante MCP y CharacterController real: ruta A 133/133 PASS (biblioteca por frente, cinco niveles, descansos, limpieza y baños, descenso y patio); ruta B 25/25 PASS (laboratorio, misma escalera, salida frontal alternativa y patio). Colisión de pared PASS, soporte de losas 5/5, baranda superior PASS. Casts: frente de biblioteca libre, lados izquierdo/derecho y posterior cerrados. Ocho pizarras de salas intercambiadas quedan a la izquierda al entrar. Cero materiales nulos en la inspección; consola final sin errores ni advertencias. Escena guardada fuera de Play. No sustituye una revisión manual de proporciones y todas las aulas.
 
 Croquis vigente de planta baja: `croquis-pb-portico-modulo236.png`. Los croquis e imágenes anteriores son históricos y no reflejan la nueva posición de la escalera. Capturas vigentes: `ficct236-portico-biblioteca-escalera.png`, `ficct236-pasaje-frontal-biblioteca.png` y `ficct236-descanso-delante-escalera-fondo.png`. Método reproducible: `ApplyFrontPorticoAndRecessedStairs()` en `FICCT236Builder.cs`.
+
+## Estado actual tras las correcciones de planta baja (2026-12-09)
+
+Esta sección sustituye las posiciones y pruebas históricas descritas arriba. La fuente vigente es la escena guardada `Assets/Scenes/FICCT_Modulo236.unity`; los croquis y capturas anteriores son históricos.
+
+- Se conservan PB más cuatro pisos superiores, cuatro laboratorios y una sola escalera. La escalera compacta en U ocupa aproximadamente x=-18..-12, z=2..9; el primer tramo sube por la izquierda desde el acceso y el siguiente por la derecha. Se adaptaron huecos de losa y salas adyacentes.
+- Sala docente al oeste de la escalera, con puerta lateral junto a su arranque, dos sofás, TV y mobiliario. Ampliación local de 1 m hacia x=-25, con piso, techo y cerramiento propios; no es una ampliación de todos los niveles.
+- Caja ocupa una franja separada del lado occidental de la biblioteca. Dos ventanillas de 0,90 m de ancho sobre x=-12, centradas en z=-3,90 y -1,65; acceso de personal junto a la esquina del paso cubierto, z=-5,65.
+- Centro Interno de Ingeniería de Sistemas independiente, con entrada sobre x=-12, z=1,90. Ancho interior aproximado de 3 m y prolongación hacia el fondo existente z=10; reemplaza la propuesta inicial de 3 x 4 m. Tiene sofá, TV ampliado, aire acondicionado, heladera y puesto de atención en la entrada con computadora, silla e impresora representada como Epson.
+- La biblioteca conserva una sola entrada frontal desde el paso cubierto; no se abrieron accesos públicos laterales a ella. Caja y Centro Interno cuentan con divisiones propias; se reubicaron los estantes afectados.
+- Tres bancas sin respaldo, de cuatro listones de madera y bastidores metálicos, en filas paralelas hacia la esquina de PB. Largo actual: 4 m, extendido solo hacia el exterior. Centros de grupo: x=-22,75/-20,90/-19,05, z=-5,95; orientación Y=90 grados. Separación entre ejes: 1,85 m tras el último ajuste de +40 cm.
+- El punto de encuentro sigue delante de la fachada.
+
+### Comprobaciones y límites de esta revisión
+
+Se inspeccionaron capturas mediante MCP. Tras invertir la escalera pasaron 112 comprobaciones de apoyo y espacio libre con cápsulas/rayos en los cuatro enlaces de piso; los peldaños esperados se excluyeron de la clasificación de obstáculos. También pasaron comprobaciones puntuales de accesos de caja, Centro Interno, sala docente y circulación del mobiliario. La última consulta de consola no mostró errores y la escena se guardó fuera de Play.
+
+Estas comprobaciones no equivalen a un recorrido completo nuevo con el CharacterController ni a pruebas de NavMesh. Los informes anteriores de rutas completas corresponden a geometría previa: deberán repetirse sobre la distribución actual antes de poblar el edificio. NavMesh, NPC y evacuación siguen pendientes de la etapa 3. Las dimensiones son decisiones de modelado basadas en las correcciones del usuario, no medidas certificadas.
+
+Los cambios recientes se aplicaron directamente a la escena mediante MCP y ProBuilder. Los métodos históricos de `FICCT236Builder.cs` no reproducen esta revisión: no regenerar el edificio con ellos sin incorporar primero estas modificaciones. Los respaldos y capturas de trabajo se conservan localmente y se excluyen de Git.

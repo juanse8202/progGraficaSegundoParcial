@@ -114,3 +114,9 @@ InitTestScene*.unity*
 /[Aa]ssets/[Ss]ceneDependencyCache*
 .DS_Store
 /IntegrationBackups/
+
+# Local MCP working captures and scene backups
+/Assets/Screenshots/
+/Assets/Screenshots.meta
+/Assets/FICCT236/Backups/
+/Assets/FICCT236/Backups.meta
