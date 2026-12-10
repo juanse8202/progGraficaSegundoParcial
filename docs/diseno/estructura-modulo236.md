@@ -112,3 +112,10 @@ Los cambios recientes se aplicaron directamente a la escena mediante MCP y ProBu
 Las notas anteriores que indicaban NavMesh y NPC pendientes son historicas. La escena actual incluye un NavMesh persistente, 24 NPC, actividad normal, alarma provisional F8, 23 evacuados y una persona desorientada esperando guia. Se conservaron las correcciones arquitectonicas; no se modifico geometria para resolver la navegacion.
 
 Detalle, supuestos, menus y limites: consultar docs/diseno/etapa3-poblacion-evacuacion.md desde la raiz del repositorio. Evidencias: docs/diseno/verificacion-etapa3.txt. No se implementaron aun rescates, incendio ni resultados.
+
+## Actualizacion 2026-12-10: altura y banos
+
+Altura entre pisos actual: 4m (antes3.6); altura libre3.76m, camaraFOV72. Cada bano tiene meson con tres lavamanos, espejo y tres cabinas individuales enfrentadas. Se adapto la escalera y se repitieron las pruebas de navegacion, jugador y evacuacion con resultado aprobado. Ver docs/diseno/alturas-banos.md y docs/diseno/verificacion-alturas-banos.txt desde la raiz del repositorio. Los informes con dimensiones anteriores quedan como registro historico.
+
+### Descansos con mesas para tareas (2026-12-10)
+En los descansos de los pisos 1 y 2 se sustituyeron las mesas sueltas por dos mesas longitudinales contra las paredes laterales, cada una con su banca. Una banca independiente ocupa el centro para descanso. Se conservaron letreros, luces y muros. NavMesh reconstruido; 20 comprobaciones de paso sin obstáculos y 24/24 rutas completas. Prueba en Play: 23/23 evacuados en 78,8 s, una persona desorientada esperando guía, cero rutas inválidas o atascos. Consola sin errores ni advertencias al terminar; escena guardada fuera de Play.

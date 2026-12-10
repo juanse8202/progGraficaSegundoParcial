@@ -43,3 +43,7 @@ Menus de Editor en **FICCT > Etapa 3**: hornear NavMesh, probar agente desde cad
 Tras cambios geometricos, reconstruir mediante el menu de etapa 3 para conservar el perfil de agente probado. No regenerar el edificio con los constructores arquitectonicos historicos: no reproducen todas las correcciones de la escena.
 
 No se utilizan Git LFS ni capturas o respaldos temporales como dependencias de la escena.
+
+## Revision de alturas y banos
+
+La altura entre pisos es ahora4m, con3.76m libres y camaraFOV72. Los banos incluyen mesones con lavamanos, espejos en Play y tres cabinas individuales. Ver [detalle y pruebas actualizadas](docs/diseno/alturas-banos.md).

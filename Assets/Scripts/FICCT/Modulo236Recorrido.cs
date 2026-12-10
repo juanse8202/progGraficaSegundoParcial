@@ -37,7 +37,7 @@ public sealed class Modulo236Recorrido : MonoBehaviour
         GUI.color = Color.white;
         var title = new GUIStyle(GUI.skin.label) { fontSize = 21, fontStyle = FontStyle.Bold };
         var text = new GUIStyle(GUI.skin.label) { fontSize = 14 };
-        int piso = Mathf.Clamp(Mathf.RoundToInt(transform.position.y / 3.6f), 0, 4);
+        int piso = Mathf.Clamp(Mathf.RoundToInt(transform.position.y / Modulo236Dimensiones.AlturaPiso), 0, 4);
         GUI.Label(new Rect(32, 26, 510, 30), "FICCT / MODULO 236  ·  " + (piso == 0 ? "PLANTA BAJA" : "PISO " + piso), title);
         GUI.Label(new Rect(32, 61, 510, 23), "WASD: caminar  |  Raton: mirar  |  Shift: correr  |  R: volver al inicio", text);
         GUI.Label(new Rect(32, 85, 510, 23), verificando ? "Comprobacion automatica de recorridos en curso..." : "Prototipo arquitectonico · distribucion y medidas aproximadas", text);

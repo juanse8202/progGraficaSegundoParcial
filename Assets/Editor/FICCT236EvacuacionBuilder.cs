@@ -81,17 +81,17 @@ public static class FICCT236EvacuacionBuilder
         if(!NavMesh.SamplePosition(new Vector3(0,0,-23),out encuentro,.5f,NavMesh.AllAreas))throw new InvalidOperationException("Hornear NavMesh primero.");
         for(int l=0;l<5;l++)
         {
-            NavMeshHit inicio;var ruta=new NavMeshPath();var p=new Vector3(l==4?7:0,l*3.6f,l==0?0:-4);
+            NavMeshHit inicio;var ruta=new NavMeshPath();var p=new Vector3(l==4?7:0,l*Modulo236Dimensiones.AlturaPiso,l==0?0:-4);
             if(!NavMesh.SamplePosition(p,out inicio,.8f,NavMesh.AllAreas)||!NavMesh.CalculatePath(inicio.position,encuentro.position,NavMesh.AllAreas,ruta)||ruta.status!=NavMeshPathStatus.PathComplete)
                 throw new InvalidOperationException("Falta ruta desde piso "+l);
         }
         var candidatos=new List<Vector3>{
             new Vector3(0,0,0),new Vector3(-4,0,0),new Vector3(5,0,0),new Vector3(8,0,3),
             new Vector3(-21,0,4),new Vector3(-11.2f,0,5),
-            new Vector3(0,3.6f,-5),new Vector3(8,3.6f,-5),new Vector3(-18,3.6f,-5),new Vector3(12,3.6f,4),new Vector3(14.5f,3.6f,7),
-            new Vector3(0,7.2f,-5),new Vector3(8,7.2f,-5),new Vector3(-18,7.2f,-5),new Vector3(12,7.2f,4),new Vector3(14.5f,7.2f,7),
-            new Vector3(0,10.8f,-5),new Vector3(9,10.8f,-5),new Vector3(-18,10.8f,-5),new Vector3(1,10.8f,6),
-            new Vector3(-5,14.4f,4),new Vector3(-5,14.4f,-4),new Vector3(7,14.4f,-4),new Vector3(7,14.4f,4)};
+            new Vector3(0,Modulo236Dimensiones.AlturaPiso,-5),new Vector3(8,Modulo236Dimensiones.AlturaPiso,-5),new Vector3(-18,Modulo236Dimensiones.AlturaPiso,-5),new Vector3(12,Modulo236Dimensiones.AlturaPiso,4),new Vector3(14.5f,Modulo236Dimensiones.AlturaPiso,7),
+            new Vector3(0,(2*Modulo236Dimensiones.AlturaPiso),-5),new Vector3(8,(2*Modulo236Dimensiones.AlturaPiso),-5),new Vector3(-18,(2*Modulo236Dimensiones.AlturaPiso),-5),new Vector3(12,(2*Modulo236Dimensiones.AlturaPiso),4),new Vector3(14.5f,(2*Modulo236Dimensiones.AlturaPiso),7),
+            new Vector3(0,(3*Modulo236Dimensiones.AlturaPiso),-5),new Vector3(9,(3*Modulo236Dimensiones.AlturaPiso),-5),new Vector3(-18,(3*Modulo236Dimensiones.AlturaPiso),-5),new Vector3(1,(3*Modulo236Dimensiones.AlturaPiso),6),
+            new Vector3(-5,(4*Modulo236Dimensiones.AlturaPiso),4),new Vector3(-5,(4*Modulo236Dimensiones.AlturaPiso),-4),new Vector3(7,(4*Modulo236Dimensiones.AlturaPiso),-4),new Vector3(7,(4*Modulo236Dimensiones.AlturaPiso),4)};
         var usados=new List<Vector3>();var puntos=new List<Vector3>();foreach(var p in candidatos)puntos.Add(Resolver(p,usados));
         var poblacion=new GameObject("Poblacion");poblacion.transform.SetParent(root.transform,false);Undo.RegisterCreatedObjectUndo(poblacion,"Crear poblacion");
         var controller=root.GetComponent<Modulo236Evacuacion>()??root.AddComponent<Modulo236Evacuacion>();
@@ -110,7 +110,7 @@ public static class FICCT236EvacuacionBuilder
             agent.speed=1;agent.acceleration=6;agent.angularSpeed=360;agent.stoppingDistance=.22f;
             agent.obstacleAvoidanceType=ObstacleAvoidanceType.HighQualityObstacleAvoidance;agent.avoidancePriority=30+i;
             var npc=go.AddComponent<NPCModulo236>();npc.caminarAntes=i%2==0;npc.desorientado=i==15;
-            npc.zona=i<4?"Biblioteca":i==4?"Sala docente":i==5?"Centro Interno":i>=20?"Laboratorio":"Aula o descanso piso "+Mathf.RoundToInt(puntos[i].y/3.6f);
+            npc.zona=i<4?"Biblioteca":i==4?"Sala docente":i==5?"Centro Interno":i>=20?"Laboratorio":"Aula o descanso piso "+Mathf.RoundToInt(puntos[i].y/Modulo236Dimensiones.AlturaPiso);
             npc.velocidadNormal=.8f+(i%4)*.16f;npc.velocidadEvacuacion=1.4f+(i%5)*.2f;npc.demoraAlarma=i*.10f;
             npc.salidaIntermedia=i%2==0?new Vector3(-26,0,0):new Vector3(-18,0,-11);
             Vector3 target=new Vector3(-2.75f+(i%6)*1.1f,.01f,-25+(i/6)*1.2f);NavMeshHit mh;

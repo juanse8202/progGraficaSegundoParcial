@@ -80,3 +80,7 @@ Se inspecciono una captura del punto de encuentro con las 23 capsulas distribuid
 Pendiente de revision humana: comodidad y apariencia a velocidad 1x, legibilidad del rotulo del NPC desorientado desde distintas vistas, duracion de la evacuacion con el jugador interfiriendo voluntariamente y ajustes esteticos de las capsulas. La prueba del jugador cubre el recorrido definido, no todas las posiciones del edificio.
 
 Fuera de esta etapa: guia/rescates con E, tres heridos/atrapados, misiones completas, incendio, humo, extintor, bloqueo dinamico con carve, senalizacion Shader Graph, corte de luces, pantalla de resultados, build y video de entrega. La infraestructura de reintentos no sustituye la futura implementacion de bloqueo dinamico.
+
+## Actualizacion 2026-12-10: altura y banos
+
+Altura entre pisos actual: 4m (antes3.6); altura libre3.76m, camaraFOV72. Cada bano tiene meson con tres lavamanos, espejo y tres cabinas individuales enfrentadas. Se adapto la escalera y se repitieron las pruebas de navegacion, jugador y evacuacion con resultado aprobado. Ver docs/diseno/alturas-banos.md y docs/diseno/verificacion-alturas-banos.txt desde la raiz del repositorio. Los informes con dimensiones anteriores quedan como registro historico.

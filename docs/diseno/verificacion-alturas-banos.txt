@@ -1,0 +1,57 @@
+ALTURAS Y BANOS - 2026-12-10 America/La_Paz
+Altura entre pisos: 4m. Altura libre medida: 3.76m en PB y pisos 1-4.
+Camara del jugador: FOV72, altura de ojos conservada.
+10 banos, 30 lavamanos, 30 cabinas, 10 espejos planares.
+
+BANOS CON CHARACTERCONTROLLER:
+done=True
+PASS Bano Mujeres piso 0: meson y 3 cabinas puntos=14/14 pasos=506
+PASS Bano Hombres piso 0: meson y 3 cabinas puntos=14/14 pasos=506
+PASS Bano Mujeres piso 1: meson y 3 cabinas puntos=14/14 pasos=506
+PASS Bano Hombres piso 1: meson y 3 cabinas puntos=14/14 pasos=506
+PASS Bano Mujeres piso 2: meson y 3 cabinas puntos=14/14 pasos=506
+PASS Bano Hombres piso 2: meson y 3 cabinas puntos=14/14 pasos=506
+PASS Bano Mujeres piso 3: meson y 3 cabinas puntos=14/14 pasos=506
+PASS Bano Hombres piso 3: meson y 3 cabinas puntos=14/14 pasos=506
+PASS Bano Mujeres piso 4: meson y 3 cabinas puntos=14/14 pasos=506
+PASS Bano Hombres piso 4: meson y 3 cabinas puntos=14/14 pasos=506
+
+
+NAVMESH: DESPLAZAMIENTO REAL DESDE CADA NIVEL:
+PASS Agente real piso 0 -> encuentro; recorrido=24,2m; tiempo=8,9s
+PASS Agente real piso 1 -> encuentro; recorrido=65,4m; tiempo=19,3s
+PASS Agente real piso 2 -> encuentro; recorrido=79,2m; tiempo=23,4s
+PASS Agente real piso 3 -> encuentro; recorrido=92,6m; tiempo=27,4s
+PASS Agente real piso 4 -> encuentro; recorrido=117,5m; tiempo=34,9s
+
+
+REGRESION DEL JUGADOR:
+done=True
+PASS Jugador: biblioteca, cinco niveles y salida frontal puntos=69/69 pasos=6467
+PASS Jugador: salida oeste puntos=3/3 pasos=871
+
+
+REGRESION DE POBLACION Y ALARMA:
+done=True arrived=23
+PASS Poblacion=24
+PASS Apariciones en NavMesh=24
+PASS Alarma inicialmente inactiva
+PASS Actividad normal: movidos=11 quietos/estudiando=12
+PASS Velocidades evacuacion=1,4..2,2
+PASS Transicion alarma=24
+PASS Encuentro=23/23 tiempo=79,5s
+PASS Desorientado detenido esperando guia=1
+PASS SinRuta=0 atascados=0
+PASS Salidas usadas: oeste=12 frontal=11
+PASS Activacion repetida idempotente
+PASS Destino invalido: detenido sin reintentos infinitos
+PASS Coordenadas no finitas con agente activo: solicitud rechazada
+PASS Agente deshabilitado: solicitud rechazada
+
+
+Revision visual: meson y tres lavamanos frente al acceso, espejo reflejando las cabinas opuestas, tres cabinas con inodoro por bano.
+Espejos comprobados en Play con la camara del jugador.
+Consola de las pruebas: cero errores y advertencias.
+Escena guardada fuera de Play; scripts faltantes=0, materiales nulos=0, NPC=24.
+No se uso una API de generacion de personajes ni se cambiaron los modelos de NPC.
+Son verificaciones automaticas personalizadas mediante MCP y revision visual; comodidad a velocidad1x pendiente de revision del usuario.
