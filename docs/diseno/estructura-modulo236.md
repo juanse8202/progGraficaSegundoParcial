@@ -41,5 +41,21 @@ El informe actual está en `verificacion-recorridos.txt`. Las rutas usan el Char
 
 Queda pendiente la revisión manual de proporciones, semejanza y comodidad por el usuario. No se ha probado cada posición posible ni cada aula. NPC, rescates e incendio continúan fuera del alcance de esta etapa.
 
-Resultado final: ruta A 132/132 puntos PASS; ruta B 28/28 PASS; pared de biblioteca bloquea correctamente; soporte en las cinco losas. Una biblioteca, cinco depósitos de limpieza y 16 aulas provisionales. Mallas ProBuilder: 1.228, ninguna vacía. Validación de escena sin incidencias; consola final sin errores ni advertencias. Escena guardada y fuera de Play.
 
+
+
+
+## Corrección vigente: acceso abierto y bancas perimetrales
+
+- Se eliminaron los dos paños de muro, el dintel y el cartel de portal del acceso a escalera en los cinco niveles. El acceso tiene el ancho del núcleo, aproximadamente 6 m, y no modifica la posición de los peldaños.
+- Los paneles opacos de protección se sustituyeron por barandas de postes y travesaños con colisión. Se conservan pasamanos y protección del borde del último piso.
+- Descansos de pisos 1 y 2: dos bancas laterales sin respaldo por zona, de 6 m de largo aproximado, asiento a 0,45 m de altura y 0,55 m de fondo. No hay banca transversal frente a las ventanas.
+- Cada descanso tiene dos mesas independientes sin bancos acoplados. El centro permanece transitable. La ventana queda libre del cartel grande; señal pequeña en pared lateral.
+- El croquis incorpora las bancas laterales y el acceso de escalera abierto. Las dimensiones y acabados siguen siendo provisionales.
+- Nuevas capturas: escalera abierta, descanso perimetral y detalle de banca sin respaldo. Los cinco videos nuevos se catalogan en la documentación de referencias, sin publicar los originales.
+
+Implementación reproducible: `ApplyOpenStairsAndPerimeterBenches()` en `FICCT236Builder.cs`, con protección contra aplicar dos veces la misma transformación.
+
+Verificación de esta revisión: rutas 132/132 y 28/28 puntos PASS; prueba de colisión de pared y cinco losas PASS. La baranda abierta del último nivel impide avanzar al hueco. Comprobación de escena: cero muros de portal de escalera, cero respaldos en los descansos superiores, cuatro bancas laterales largas y cero materiales nulos. Escena guardada y fuera de Play. Consola: cero errores y una advertencia de reconexión del propio MCP ('WebSocket is not initialised'); las consultas y pruebas finalizaron correctamente.
+
+El verificador habilita temporalmente la ejecución en segundo plano durante la prueba y restaura el valor previo al terminar. Esto permite comprobar recorridos mientras Codex está en primer plano sin cambiar el comportamiento normal del juego.

@@ -324,7 +324,7 @@ public static class FICCT236Builder
         for(int i=0;i<7;i++)
         foreach(int side in new[]{-1,1})
             Box("Columna_Fachada",building,new Vector3(-24+i*8,9,side*10.17f),new Vector3(.40f,18,.40f),white);
-        Stairwell(-1);Stairwell(1);Outside();ApplyConfirmedFacultyLayout();ApplyCentralLibraryAndRestAreas();
+        Stairwell(-1);Stairwell(1);Outside();ApplyConfirmedFacultyLayout();ApplyCentralLibraryAndRestAreas();ApplyOpenStairsAndPerimeterBenches();
 
         var player=new GameObject("Jugador");
         player.layer=7;player.transform.position=new Vector3(0,.05f,0);player.transform.rotation=Quaternion.Euler(0,90,0);
@@ -592,6 +592,67 @@ public static class FICCT236Builder
         Box("Dintel_Entrada_Biblioteca",pb,new Vector3(4,2.98f,-10),new Vector3(2.4f,.64f,.22f),white);
         Sign("Biblioteca_Fachada",pb,"BIBLIOTECA FICCT",new Vector3(4,2.95f,-10.20f),5,blue,Vector3.zero,.18f);
         Group("Biblioteca_Central_Confirmada",building);
+        EditorSceneManager.MarkSceneDirty(SceneManager.GetActiveScene());
+    }
+
+    public static void ApplyOpenStairsAndPerimeterBenches()
+    {
+        if(Application.isPlaying)throw new InvalidOperationException("Exit Play first");
+        building=GameObject.Find("FICCT_Modulo236").transform;
+        if(building.Find("Escalera_Abierta_Bancas")!=null)throw new InvalidOperationException("Correction already applied");
+        font=Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+        fontMaterial=AssetDatabase.LoadAssetAtPath<Material>("Assets/FICCT236/Materials/WorldText.mat");
+        white=AssetDatabase.LoadAssetAtPath<Material>("Assets/FICCT236/Materials/Hormigon_Claro.mat");
+        metal=AssetDatabase.LoadAssetAtPath<Material>("Assets/FICCT236/Materials/Aluminio.mat");
+        blue=AssetDatabase.LoadAssetAtPath<Material>("Assets/FICCT236/Materials/Azul_FICCT.mat");
+        wood=AssetDatabase.LoadAssetAtPath<Material>("Assets/FICCT236/Materials/Madera.mat");
+        for(int level=0;level<5;level++)
+        {
+            float y=level*3.6f;
+            var floorRoot=building.Find(level==0?"00_PlantaBaja":"0"+level+"_Piso");
+            var discard=new List<GameObject>();
+            foreach(Transform t in floorRoot)
+                if(t.name.StartsWith("Acceso_Escalera")||t.name=="Dintel_Escalera"||t.name=="Hacia_Oeste"||t.name=="Hacia_Oeste_Texto")
+                    discard.Add(t.gameObject);
+            foreach(var go in discard)UnityEngine.Object.DestroyImmediate(go);
+            if(level>0)Sign("Escalera_Senal_Lateral",floorRoot,"ESCALERA",new Vector3(-16,y+2.65f,-2.84f),3.5f,blue,new Vector3(0,180,0),.13f);
+            if(level==1||level==2)
+            {
+                var rest=floorRoot.Find("Descanso_Estudio");
+                for(int child=rest.childCount-1;child>=0;child--)UnityEngine.Object.DestroyImmediate(rest.GetChild(child).gameObject);
+                foreach(int side in new[]{-1,1})
+                {
+                    float x=side<0?8.35f:17.65f;
+                    string name=side<0?"Banca_Lateral_Izquierda":"Banca_Lateral_Derecha";
+                    Box(name+"_Asiento",rest,new Vector3(x,y+.45f,6.4f),new Vector3(.55f,.12f,6),wood);
+                    for(int leg=0;leg<4;leg++)Box(name+"_Pata",rest,new Vector3(x,y+.20f,3.8f+leg*1.7f),new Vector3(.45f,.4f,.10f),metal);
+                }
+                foreach(float x in new[]{11.2f,14.8f})
+                {
+                    Box("Mesa_Independiente",rest,new Vector3(x,y+.76f,6.2f),new Vector3(2.4f,.12f,1.2f),wood);
+                    foreach(int side in new[]{-1,1})Box("Mesa_Soporte",rest,new Vector3(x+side,y+.36f,6.2f),new Vector3(.10f,.72f,.85f),metal);
+                }
+                Sign("Descanso_Cartel_Lateral",rest,"DESCANSO",new Vector3(8.16f,y+2.3f,6),2.5f,blue,new Vector3(0,-90,0),.13f);
+                LightAt("Luz_Descanso",rest,new Vector3(13,y+3.1f,6),9,2);
+            }
+        }
+        // Replace opaque panels by open rails while retaining collision protection at every exposed edge.
+        var stairs=building.Find("Escalera_Unica_Izquierda");
+        var guards=new List<Transform>();
+        foreach(Transform t in stairs)
+            if(t.name=="Proteccion_Hueco"||t.name=="Proteccion_Descanso"||t.name=="Proteccion_Final_Escalera")guards.Add(t);
+        foreach(var t in guards)
+        {
+            var pos=t.position;float width=t.GetComponent<BoxCollider>().size.x;
+            float baseY=pos.y-.6f;
+            string name=t.name+"_Baranda";
+            UnityEngine.Object.DestroyImmediate(t.gameObject);
+            Box(name+"_Pasamanos",stairs,new Vector3(pos.x,baseY+1.1f,pos.z),new Vector3(width,.07f,.07f),metal);
+            Box(name+"_Travesano",stairs,new Vector3(pos.x,baseY+.55f,pos.z),new Vector3(width,.06f,.06f),metal);
+            int sections=Mathf.Max(1,Mathf.CeilToInt(width/1.4f));
+            for(int i=0;i<=sections;i++)Box(name+"_Poste",stairs,new Vector3(pos.x-width*.5f+width*i/sections,baseY+.55f,pos.z),new Vector3(.06f,1.1f,.06f),metal);
+        }
+        Group("Escalera_Abierta_Bancas",building);
         EditorSceneManager.MarkSceneDirty(SceneManager.GetActiveScene());
     }
 }

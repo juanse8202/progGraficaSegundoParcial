@@ -7,8 +7,8 @@ Propósito: conservar las referencias y decisiones para el simulacro de incendio
 
 - Información proporcionada por Juan en este chat.
 - Carpeta original: `D:\8vo semestre\Electiva\ProgGrafica\2doParcial\fotos del modulo`.
-- Inventario comprobado: **21 fotografías JPEG y 2 videos MP4**, 23 archivos en total.
-- En el mensaje se adjuntaron esas 21 fotografías y una imagen adicional de portapapeles. La adicional coincide visualmente con la fotografía del laboratorio `18.49.45 (6)`; no representa otra vista arquitectónica.
+- Inventario comprobado: **21 fotografías JPEG y 7 videos MP4**, 28 archivos en total (incluye cinco videos nuevos).
+- En el primer lote se adjuntaron esas 21 fotografías y una imagen adicional de portapapeles. La adicional coincide visualmente con la fotografía del laboratorio `18.49.45 (6)`; no representa otra vista arquitectónica.
 - Las 21 fotografías fueron revisadas visualmente en el mensaje. De cada video se revisaron seis fotogramas distribuidos a lo largo de su duración. No se transcribió el audio ni se revisó cada fotograma.
 - El inventario JSON complementario conserva nombres, rutas, tamaños, dimensiones de fotos, duración de videos y SHA-256. Los originales permanecen en su carpeta; no se importaron como texturas ni se duplicaron en Assets.
 - Todos los archivos de la carpeta aparecen en la lista del mensaje. No se detecta un archivo de esa carpeta que falte adjuntar. No se puede saber si existen más fotos fuera de ella.
@@ -123,3 +123,41 @@ Ver `../diseno/estructura-modulo236.md` y `../diseno/croquis-modulo236.png`. La 
 - En los pisos 1 y 2, el último espacio a la izquierda antes de los baños no es aula: es una zona abierta de descanso/estudio con bancas y mesas. Se retiraron los rótulos provisionales Aula 16 y Aula 26. No se renumeran las otras aulas sin evidencia.
 - Caja se conserva según la referencia anterior, con posición provisional. La biblioteca central y el descanso de PB sustituyen los espacios de reserva y la antigua distribución con pasillo de PB.
 - Los esquemas anteriores con pasillo en PB o Aula 16/26 ya no son la distribución vigente. Ver el croquis actualizado.
+
+
+## Revisión de escaleras, bancas y cinco videos adicionales
+
+### Indicaciones explícitas de Juan
+
+- Retirar los muros y el dintel que formaban un portal delante de las escaleras; mantener una conexión abierta con la circulación.
+- En el descanso al final del pasillo de pisos 1 y 2, bancas largas continuas y sin respaldo junto a las paredes laterales.
+- No colocar bancas ni asientos delante del frente de ventanas. Se retira el cartel grande que cubría parte del ventanal y se coloca una señal pequeña en pared lateral.
+- Mesas independientes, sin bancas con respaldo alrededor de cada mesa.
+- Los huecos de escalera mantienen protección mediante barandas abiertas en lugar de paneles opacos bajos.
+
+### Referencias locales nuevas
+
+Se revisaron seis fotogramas distribuidos por video, treinta fotogramas nuevos en total. No se transcribió el audio ni se revisó cada fotograma. Los videos contienen personas, montajes y transiciones; las observaciones arquitectónicas se limitan al fondo visible y no constituyen mediciones ni un plano completo.
+
+| Video, prefijo WhatsApp Video 2026-12-09 at | Duración | Observación útil |
+|---|---|---|
+| 20.14.33.mp4 | 35,74 s | Biblioteca: columnas claras, mesas claras, computadoras, sillas azules y cortinas oscuras; parte del video muestra páginas web |
+| 20.14.41.mp4 | 30,43 s | Circulación cubierta en PB, columnas y accesos; imágenes promocionales intercaladas |
+| 20.14.49.mp4 | 38,40 s | Biblioteca con mesas claras de trabajo, libros, sillas azules, luminarias y cortinas; no determina todas las conexiones del edificio |
+| 20.15.08.mp4 | 90,70 s | Vistas parciales de circulación, ventanas y exterior con árboles; no se asigna a un piso exacto cada toma |
+| 20.15.21.mp4 | 66,69 s | Acceso cubierto con pavimento verde, barandas superiores y ventanilla de caja con mostrador; posición relativa exacta aún sin confirmar |
+
+El inventario JSON se actualiza con los siete videos. Los originales permanecen en la carpeta de referencias local; no se suben estos videos ni fotogramas de personas al repositorio.
+
+### Enlaces proporcionados
+
+- https://vt.tiktok.com/ZSG8YK2Vp/
+- https://vt.tiktok.com/ZSG8YKBF4/
+- https://vt.tiktok.com/ZSG8YGW4C/
+- https://vt.tiktok.com/ZSG82eJoF/
+- https://vt.tiktok.com/ZSG82e1QW/
+- https://www.tiktok.com/@ficct_uagrm25
+
+La herramienta web no pudo abrir estos enlaces. No se afirma haber visto los contenidos remotos ni se asigna un video local a un enlace concreto sin verificar esa correspondencia. La revisión visual se hizo sobre los archivos MP4 proporcionados por Juan.
+
+La biblioteca real muestra mobiliario claro y sillas azules: queda registrado para la futura etapa de detalle. Esta corrección cambia los descansos y las escaleras; no presenta el mobiliario provisional actual de biblioteca como réplica final.

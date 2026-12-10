@@ -180,5 +180,40 @@
     "bytes": 2988441,
     "sha256": "2940d130833b18753c463e54c570b2778bd1abac5b12acab4098fd6e3835e805",
     "duration_seconds": 17.47
+  },
+  {
+    "name": "WhatsApp Video 2026-12-09 at 20.14.33.mp4",
+    "path": "D:\\8vo semestre\\Electiva\\ProgGrafica\\2doParcial\\fotos del modulo\\WhatsApp Video 2026-12-09 at 20.14.33.mp4",
+    "bytes": 3995384,
+    "sha256": "ed2cec8020db92f6126e45a644d57ce8f9e8cee3cb9152b24bd0cd6d60d0c2b8",
+    "duration_seconds": 35.74
+  },
+  {
+    "name": "WhatsApp Video 2026-12-09 at 20.14.41.mp4",
+    "path": "D:\\8vo semestre\\Electiva\\ProgGrafica\\2doParcial\\fotos del modulo\\WhatsApp Video 2026-12-09 at 20.14.41.mp4",
+    "bytes": 3414854,
+    "sha256": "0a376e199b3e7737fafe75d747235106d2822423dfa1d2f6191d415b582b03a3",
+    "duration_seconds": 30.43
+  },
+  {
+    "name": "WhatsApp Video 2026-12-09 at 20.14.49.mp4",
+    "path": "D:\\8vo semestre\\Electiva\\ProgGrafica\\2doParcial\\fotos del modulo\\WhatsApp Video 2026-12-09 at 20.14.49.mp4",
+    "bytes": 4369580,
+    "sha256": "eba837048973c199208ce35b963e0b6ede80988a0dee94d7b6bc7095d36cc998",
+    "duration_seconds": 38.4
+  },
+  {
+    "name": "WhatsApp Video 2026-12-09 at 20.15.08.mp4",
+    "path": "D:\\8vo semestre\\Electiva\\ProgGrafica\\2doParcial\\fotos del modulo\\WhatsApp Video 2026-12-09 at 20.15.08.mp4",
+    "bytes": 8043458,
+    "sha256": "04e1ff55f129177bd1cbab9452c2b54bfd3205fb1b4ece1a97494d1fa36176d3",
+    "duration_seconds": 90.7
+  },
+  {
+    "name": "WhatsApp Video 2026-12-09 at 20.15.21.mp4",
+    "path": "D:\\8vo semestre\\Electiva\\ProgGrafica\\2doParcial\\fotos del modulo\\WhatsApp Video 2026-12-09 at 20.15.21.mp4",
+    "bytes": 7340607,
+    "sha256": "2eb2269025c37e2fb7bd7adb08f04b83767b1b461e6925ee315395822ed75ea2",
+    "duration_seconds": 66.69
   }
 ]

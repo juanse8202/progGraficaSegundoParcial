@@ -11,6 +11,7 @@ public sealed class Modulo236Recorrido : MonoBehaviour
     public bool verificacionTerminada;
     [TextArea] public string resultadoVerificacion;
     readonly List<string> evidencias = new List<string>();
+    bool backgroundAntesDePrueba;
     CharacterController cc;
     ControladorPrimeraPersona movimiento;
 
@@ -53,6 +54,8 @@ public sealed class Modulo236Recorrido : MonoBehaviour
     public void IniciarVerificacion()
     {
         if (!Application.isPlaying || verificando) return;
+        backgroundAntesDePrueba=Application.runInBackground;
+        Application.runInBackground=true;
         StartCoroutine(Verificar());
     }
 
@@ -128,6 +131,7 @@ public sealed class Modulo236Recorrido : MonoBehaviour
         resultadoVerificacion=(ok?"PASS":"FAIL")+"\n"+string.Join("\n",evidencias);
         Reubicar(puntoInicio);movimiento.enabled=true;verificando=false;verificacionTerminada=true;
         Debug.Log("[FICCT236] "+resultadoVerificacion);
+        Application.runInBackground=backgroundAntesDePrueba;
     }
 
     static void AgregarBajada(List<Vector3> ruta)
