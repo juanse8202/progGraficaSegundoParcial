@@ -1,0 +1,118 @@
+ETAPA 6 - VERIFICACION, 10/12/2026
+Unity 6000.6.12f1, URP17.6.0. Pruebas personalizadas en Play mediante unityMCP; no Unity Test Framework.
+
+LUCES Y SENALES
+PASS Normal: normales encendidas, reserva apagada
+PASS Senales normales y referencias completas: 39
+PASS Clasificacion: cinco luces de fuego y sol independientes
+PASS Shader Graph soportado por el pipeline activo
+PASS Alarma: corte normal y reserva activa
+PASS Todas las senales cambian a emergencia
+PASS Fuego inicial y sol conservados
+PASS Estado aplicado por renderer, pulso nunca negro
+PASS Oeste bloqueada con texto explicito
+PASS Resto orienta por ruta disponible
+PASS Fuegos grandes no se muestran controlados
+PASS Materiales compartidos sin cambios persistentes
+PASS Desactivar controlador restaura luces y senales originales
+PASS Reactivar conserva la emergencia aun en resultados
+Inventario: normales=63, reserva=45, fuego=5, independientes=1
+
+NAVEGACION CON EMERGENCIA
+PASS Agente real piso 0 -> encuentro; recorrido=23,9m; tiempo=8,8s
+PASS Agente real piso 1 -> encuentro; recorrido=58,3m; tiempo=17,1s
+PASS Agente real piso 2 -> encuentro; recorrido=71,4m; tiempo=21,0s
+PASS Agente real piso 3 -> encuentro; recorrido=90,3m; tiempo=26,8s
+PASS Agente real piso 4 -> encuentro; recorrido=113,7m; tiempo=33,6s
+
+REGRESION EXTINTOR, DANO Y EVACUADOS
+PASS Estado normal sin fuego/alarma/bloqueo
+PASS Sin dano antes de emergencia
+PASS Extintor no se recoge a distancia
+PASS Recogida E por proximidad y linea libre
+PASS Alarma unica, dos focos iniciales y evacuacion
+PASS Extintor sin efecto fuera de alcance
+PASS Raycast respeta obstaculo entre jugador y fuego
+PASS Dano humo: de pie10/s, agachado3/s
+PASS Exposicion real al humo reduce SaludJugador
+PASS Postura agachada ajusta collider y camara
+PASS Recuperacion de postura en espacio libre
+PASS Fuego pequeno apagado por raycast; retira luz, dano y carving. Aciertos=26
+PASS Foco apagado no produce dano ni humo
+PASS Fuego grande no apagable con extintor
+PASS Apagar un foco no declara toda emergencia controlada
+PASS Agotamiento de carga sin descargas adicionales
+PASS Carving retira del NavMesh el centro de la salida bloqueada
+PASS Bloqueo carve activo y NPC redirigidos=12
+PASS Salida frontal alternativa mantiene ruta completa
+PASS Evacuacion con incendio/bloqueo: llegaron=23/23; espera guia=1; SinRuta=0
+PASS Propagacion temporizada acotada a cinco focos; crecimiento limitado
+PASS Dano no finito rechazado
+PASS Sin vida desactiva movimiento y muestra reinicio
+
+REGRESION RESCATES Y RESULTADOS
+PASS Poblacion original24, rescatables adicionales3 y guia original1
+PASS Objetivos iniciales vacios
+PASS E ejecuta una sola accion: recoger extintor
+PASS Guia no comienza antes de la alarma
+PASS F8 inicia tiempo/emergencia sin completar pulsador
+PASS Pulsador no se activa atravesando su muro
+PASS Pulsador real completa mision sin duplicar alarma ni recoger otro objeto
+PASS Pulsador repetido idempotente
+PASS Llegar al encuentro con tareas pendientes permite continuar
+PASS Primera persona tiene aproximacion accesible
+PASS E no rescata a traves de un obstaculo
+PASS Interaccion real inicia seguimiento: Persona 1
+PASS Interaccion repetida no duplica seguidor: Persona 1
+PASS Interaccion real inicia seguimiento: Persona 2
+PASS Interaccion repetida no duplica seguidor: Persona 2
+PASS Interaccion real inicia seguimiento: Persona 3
+PASS Interaccion repetida no duplica seguidor: Persona 3
+PASS Interaccion real inicia seguimiento: Persona desorientada
+PASS Interaccion repetida no duplica seguidor: Persona desorientada
+PASS Ayudar no cuenta como rescate antes del encuentro
+PASS Destino fuera de NavMesh: espera controlada tras tres reintentos, sin sacar seguidores del NavMesh
+PASS E recupera seguimiento por ruta segura: Persona 1
+PASS E recupera seguimiento por ruta segura: Persona 2
+PASS E recupera seguimiento por ruta segura: Persona 3
+PASS E recupera seguimiento por ruta segura: Persona desorientada
+PASS Reintentar no duplica contadores
+PASS Jugador baja escalera y sale sin teletransportes entre puntos: 14/14
+PASS Persona 1 al encuentro con NavMesh, recorrido=64,1m, rutas=68, estado=A_Salvo
+PASS Persona 2 al encuentro con NavMesh, recorrido=136,9m, rutas=63, estado=A_Salvo
+PASS Persona 3 al encuentro con NavMesh, recorrido=134,9m, rutas=62, estado=A_Salvo
+PASS Persona desorientada al encuentro con NavMesh, recorrido=88,9m, rutas=80, estado=A_Salvo
+PASS Seguidores evacuan con salida oeste bloqueada
+PASS Resultados de exito: rescates3/3, guia1/1, misiones4/4 y tiempo positivo
+PASS Finalizacion unica y sin nuevas interacciones
+
+JUGADOR SIN EMERGENCIA
+PASS Jugador: biblioteca, cinco niveles y salida frontal puntos=69/69 pasos=6467
+PASS Jugador: salida oeste puntos=3/3 pasos=871
+
+REINICIO Y RESULTADOS
+PASS Reiniciar() tras exito: luces normales63, reserva0; normal, salud100, carga15, 4 esperando, 0 salvadas, pulsador falso, 0 fuegos.
+PASS Tecla R real en GameView tras derrota, automatizada con control de aplicaciones: restauro mismo estado inicial.
+PASS Clic real al boton Reiniciar tras derrota: restauro mismo estado inicial.
+PASS Nueva sesion de Play: luces normales63, reserva0, senales normales.
+PASS Resultados de exito conservan emergencia y oeste bloqueada aunque el controlador de emergencia se deshabilite.
+PASS Shader Graph supported=True y ShaderUtil mensajes=0 tras ordenar nodos.
+PASS Escena guardada fuera de Play, scripts faltantes0, 24 NPC originales habilitados y4 rescatables incluyendo guia.
+
+INSPECCION VISUAL
+Capturas a altura1.67m: PB biblioteca (0,1.67,-1) mirando puerta (4,2.7,-6.38); pisos1..4 (13,piso*4+1.67,0) mirando (8,piso*4+2.65,0); escalera (-13.5,5.67,5) hacia descanso (-15,4.45,8.85); oeste(-20,1.67,0); frontal(-18,1.67,-2); patio(-18,1.67,-14).
+Revisadas: senales verdes en normal; ambar legible en emergencia en5 niveles; rojo y texto bloqueada sobre barrera oeste; salida frontal disponible, escalones y suelo visibles; flecha patio hacia encuentro existente. Primera inspeccion detecto caras laterales de pasillo; se giraron para leerlas en circulacion y se repitieron capturas.
+Comparacion normal/emergencia de mismo pasillo confirma corte visible, con iluminacion de reserva transitable.
+
+CONSERVACION
+Comparacion YAML por fileID contra etapa5: 16965 documentos anteriores, 18190 finales, 0 eliminados, 1225 nuevos y un solo documento anterior modificado: lista SceneRoots agrega raiz de etapa6. Todos los componentes y objetos anteriores permanecen iguales.
+NavMesh antes/despues: blob Git372c0e91d7c19661f43b768901b3efc9c3956a82. Nuevos Collider=0. Referencias de material faltantes en escena=0.
+Diff textual revisado excluyendo espacios finales producidos por el serializador YAML de Unity.
+
+CONSOLA Y LIMITES
+Sin errores nuevos de la implementacion al cerrar. Advertencias del Editor: conexion WebSocket MCP no inicializada y usuario no conectado a tutoriales. Se corrigieron advertencias de API obsoleta durante desarrollo.
+La prueba de rescates usa preparacion automatica, tiempo acelerado y CharacterController; no es una partida manual completa. La navegacion de prueba usa agente real desde5 niveles; los seguidores no se teletransportan.
+Pendiente manual: partida completa1x, escuchar alarma en altavoces, comodidad/legibilidad y rendimiento en equipo de entrega. Pendiente build y video2-3min. MetaPerson y video TV fuera del alcance.
+
+DEPENDENCIAS
+PASS AssetDatabase.GetDependencies: 80 rutas de Assets, todas presentes en copia de publicacion. Ninguna dependencia MetaPerson. Esto es una auditoria de archivos, no una importacion ni un build desde clon limpio.

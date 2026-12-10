@@ -84,5 +84,27 @@ No existe un limite de tiempo arbitrario.
 
 Detalle: [etapa5](docs/diseno/etapa5-rescates-misiones.md).
 Pruebas: [verificacion](docs/diseno/verificacion-etapa5.txt).
-Quedan pendientes Shader Graph, corte de luces e iluminacion de emergencia,
-partida manual integral, build y video de entrega. MetaPerson no se utiliza.
+La etapa 6 incorpora Shader Graph, corte de luces e iluminacion de emergencia.
+Quedan pendientes partida manual integral, build y video de entrega. MetaPerson no se utiliza.
+
+## Etapa 6: senalizacion e iluminacion de emergencia
+
+El Shader Graph editable esta en `Assets/FICCT236/Shaders/SenalEmergencia.shadergraph`,
+con material `Assets/FICCT236/Materials/SenalEmergencia.mat` (URP Unlit).
+Las 39 caras de senal son verdes en normal, ambar con pulso suave de 1 Hz durante
+la alarma y rojas con X / SALIDA BLOQUEADA donde se cierra la salida oeste.
+La salida frontal hacia el patio permanece indicada. El texto no parpadea.
+
+La alarma apaga 63 luces normales y activa 45 luces de reserva sin sombras.
+Se conservan las 5 luces del fuego y el sol. El ambiente reducido permite
+percibir el corte y recorrer el edificio. R, el boton y una nueva sesion de
+Play restauran luces, paneles y senales sin modificar materiales compartidos.
+
+Ver [diseno e inventario](docs/diseno/etapa6-senalizacion-iluminacion.md) y
+[pruebas realizadas](docs/diseno/verificacion-etapa6.txt). Aprobaron navegacion
+desde 5 niveles, evacuados 23/23, extintor/dano y rescates 3/3 + guia 1/1, resultados
+y reinicio. Se inspeccionaron vistas de 5 niveles, escalera, salidas y patio.
+
+Para entregar: partida manual completa 1x, revision auditiva y de rendimiento,
+build Windows/macOS, verificar un clon limpio y video de 2-3 minutos. MetaPerson
+y reproduccion en el televisor no forman parte de esta etapa.
