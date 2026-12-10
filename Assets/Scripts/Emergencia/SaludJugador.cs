@@ -20,6 +20,7 @@ public class SaludJugador : MonoBehaviour
     [SerializeField] AudioSource sonidoQuemadura;
     [SerializeField] GameObject mensajeFinal;
  
+    public Modulo236Misiones misiones;
     public float Vida => vida;
     public bool Derrotado => derrotado;
     float vida;
@@ -53,7 +54,7 @@ public class SaludJugador : MonoBehaviour
         if (derrotado)
         {
             // Con R se vuelve a cargar la escena desde el principio.
-            if (Keyboard.current!=null && Keyboard.current.rKey.wasPressedThisFrame)
+            if (!misiones && Keyboard.current!=null && Keyboard.current.rKey.wasPressedThisFrame)
             {
                 SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
             }
@@ -112,7 +113,7 @@ public class SaludJugador : MonoBehaviour
         if(controlador)controlador.enabled = false;   // ya no se mueve, y su OnDisable libera el ratón
         if(llamasEnVista)llamasEnVista.Stop();
         if(sonidoQuemadura)sonidoQuemadura.Stop();
-        if(mensajeFinal)mensajeFinal.SetActive(true);
+        if(mensajeFinal && !misiones)mensajeFinal.SetActive(true);
         var recorrido=GetComponent<Modulo236Recorrido>();if(recorrido)recorrido.enabled=false;
         Debug.Log("El jugador se quemó.");
     }

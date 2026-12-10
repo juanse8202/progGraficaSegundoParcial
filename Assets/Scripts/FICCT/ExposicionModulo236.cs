@@ -4,6 +4,7 @@ using UnityEngine.InputSystem;
 [RequireComponent(typeof(SaludJugador), typeof(CharacterController))]
 public sealed class ExposicionModulo236 : MonoBehaviour
 {
+    public bool interfazCentralizada;
     public Modulo236Emergencia emergencia;
     public Transform vista;
     public bool Agachado { get; private set; }
@@ -37,6 +38,7 @@ public sealed class ExposicionModulo236 : MonoBehaviour
     }
     void OnGUI()
     {
+        if(interfazCentralizada)return;
         GUI.color = EnHumo ? new Color(.14f, .12f, .10f, Agachado ? .12f : .25f) : Color.clear;
         GUI.DrawTexture(new Rect(0, 0, Screen.width, Screen.height), Texture2D.whiteTexture); GUI.color = Color.white;
         GUI.Box(new Rect(Screen.width - 300, 18, 280, 75), "Vida: " + salud.Vida.ToString("F0") + "/100 | " + (Agachado ? "Agachado" : "De pie") + "\n" + (EnHumo ? "HUMO: agachate y busca una salida" : "Sin exposicion al humo"));

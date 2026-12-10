@@ -4,6 +4,7 @@ using UnityEngine.Events;
 
 public sealed class Modulo236Evacuacion : MonoBehaviour
 {
+    public bool interfazCentralizada;
     public Transform puntoEncuentro;
     public NPCModulo236[] personas;
     public bool alarmaActiva;
@@ -22,6 +23,7 @@ public sealed class Modulo236Evacuacion : MonoBehaviour
     }
     void OnGUI()
     {
+        if(interfazCentralizada)return;
         if(!Application.isPlaying||personas==null)return;
         var box=new Rect(18,Screen.height-85,600,67);
         GUI.Box(box,"");

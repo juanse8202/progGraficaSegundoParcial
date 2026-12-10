@@ -6,6 +6,8 @@ using UnityEngine.InputSystem;
 /// <summary>Orientation and recovery for the architectural prototype. No emergency gameplay.</summary>
 public sealed class Modulo236Recorrido : MonoBehaviour
 {
+    public bool interfazCentralizada;
+    public Modulo236Misiones misiones;
     public Vector3 puntoInicio = new Vector3(-18, .05f, 0);
     public bool verificando;
     public bool verificacionTerminada;
@@ -25,12 +27,13 @@ public sealed class Modulo236Recorrido : MonoBehaviour
     {
         if (verificando) return;
         if (transform.position.y < -3 || Mathf.Abs(transform.position.x) > 49 || Mathf.Abs(transform.position.z) > 39 ||
-            (Keyboard.current != null && Keyboard.current.rKey.wasPressedThisFrame))
+            (!misiones && Keyboard.current != null && Keyboard.current.rKey.wasPressedThisFrame))
             Reubicar(puntoInicio);
     }
 
     void OnGUI()
     {
+        if(interfazCentralizada)return;
         if (!Application.isPlaying) return;
         GUI.color = new Color(.035f, .10f, .15f, .91f);
         GUI.DrawTexture(new Rect(18, 18, 530, 102), Texture2D.whiteTexture);

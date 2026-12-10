@@ -1,0 +1,98 @@
+ETAPA 5 - VERIFICACION 2026-12-10
+
+PRUEBA FINAL DE RESCATES Y OBJETIVOS MEDIANTE MCP:
+PASS Poblacion original24, rescatables adicionales3 y guia original1
+PASS Objetivos iniciales vacios
+PASS E ejecuta una sola accion: recoger extintor
+PASS Guia no comienza antes de la alarma
+PASS F8 inicia tiempo/emergencia sin completar pulsador
+PASS Pulsador no se activa atravesando su muro
+PASS Pulsador real completa mision sin duplicar alarma ni recoger otro objeto
+PASS Pulsador repetido idempotente
+PASS Llegar al encuentro con tareas pendientes permite continuar
+PASS Primera persona tiene aproximacion accesible
+PASS E no rescata a traves de un obstaculo
+PASS Interaccion real inicia seguimiento: Persona 1
+PASS Interaccion repetida no duplica seguidor: Persona 1
+PASS Interaccion real inicia seguimiento: Persona 2
+PASS Interaccion repetida no duplica seguidor: Persona 2
+PASS Interaccion real inicia seguimiento: Persona 3
+PASS Interaccion repetida no duplica seguidor: Persona 3
+PASS Interaccion real inicia seguimiento: Persona desorientada
+PASS Interaccion repetida no duplica seguidor: Persona desorientada
+PASS Ayudar no cuenta como rescate antes del encuentro
+PASS Destino fuera de NavMesh: espera controlada tras tres reintentos, sin sacar seguidores del NavMesh
+PASS E recupera seguimiento por ruta segura: Persona 1
+PASS E recupera seguimiento por ruta segura: Persona 2
+PASS E recupera seguimiento por ruta segura: Persona 3
+PASS E recupera seguimiento por ruta segura: Persona desorientada
+PASS Reintentar no duplica contadores
+PASS Jugador baja escalera y sale sin teletransportes entre puntos: 14/14
+PASS Persona 1 al encuentro con NavMesh, recorrido=69,9m, rutas=38, estado=A_Salvo
+PASS Persona 2 al encuentro con NavMesh, recorrido=89,9m, rutas=41, estado=A_Salvo
+PASS Persona 3 al encuentro con NavMesh, recorrido=86,8m, rutas=38, estado=A_Salvo
+PASS Persona desorientada al encuentro con NavMesh, recorrido=88,3m, rutas=45, estado=A_Salvo
+PASS Seguidores evacuan con salida oeste bloqueada
+PASS Resultados de exito: rescates3/3, guia1/1, misiones4/4 y tiempo positivo
+PASS Finalizacion unica y sin nuevas interacciones
+
+DERROTA:
+PASS Derrota centralizada, acciones bloqueadas y reinicio disponible
+
+BOTON REINICIAR (clic automatizado en la interfaz, comprobado mediante MCP):
+normal=Normal pulsador=False final=False iniciado=False tiempo=0 salvadas=0 guia=False espera=4 vida=100 agachado=False carga=15 equipado=False fuegos=0 bloqueo=False alarma=False NPCoriginales=24
+TECLA R (tecla enviada a Game, comprobada mediante MCP):
+normal=Normal pulsador=False final=False iniciado=False tiempo=0 salvadas=0 guia=False espera=4 vida=100 agachado=False carga=15 equipado=False fuegos=0 bloqueo=False alarma=False NPCoriginales=24
+
+REGRESION FINAL DE ETAPA 4 CON ETAPA 5 INSTALADA:
+PASS Estado normal sin fuego/alarma/bloqueo
+PASS Sin dano antes de emergencia
+PASS Extintor no se recoge a distancia
+PASS Recogida E por proximidad y linea libre
+PASS Alarma unica, dos focos iniciales y evacuacion
+PASS Extintor sin efecto fuera de alcance
+PASS Raycast respeta obstaculo entre jugador y fuego
+PASS Dano humo: de pie10/s, agachado3/s
+PASS Exposicion real al humo reduce SaludJugador
+PASS Postura agachada ajusta collider y camara
+PASS Recuperacion de postura en espacio libre
+PASS Fuego pequeno apagado por raycast; retira luz, dano y carving. Aciertos=26
+PASS Foco apagado no produce dano ni humo
+PASS Fuego grande no apagable con extintor
+PASS Apagar un foco no declara toda emergencia controlada
+PASS Agotamiento de carga sin descargas adicionales
+PASS Carving retira del NavMesh el centro de la salida bloqueada
+PASS Bloqueo carve activo y NPC redirigidos=12
+PASS Salida frontal alternativa mantiene ruta completa
+PASS Evacuacion con incendio/bloqueo: llegaron=23/23; espera guia=1; SinRuta=0
+PASS Propagacion temporizada acotada a cinco focos; crecimiento limitado
+PASS Dano no finito rechazado
+PASS Sin vida desactiva movimiento y muestra reinicio
+
+GUARDADO Y REFERENCIAS:
+PASS Guardada fuera de Play, 24 NPC originales habilitados, tres rescatables
+adicionales y guia original; cero scripts faltantes. Interaccion E centralizada.
+PASS Consulta final de consola: cero errores y advertencias.
+
+METODO Y LIMITES:
+Pruebas personalizadas en Play a6x mediante unityMCP HTTP local, no Unity Test
+Framework. Posiciones del jugador preparadas con teletransporte para probar
+interacciones; descenso con CharacterController continuo14/14 puntos. Ningun
+seguidor usa Warp ni teletransporte. Distancias y tiempos son de simulacion,
+no una medicion de rendimiento ni una partida manual completa.
+
+Se inspecciono una captura de resultados de exito3/3, guia1/1, misiones4/4.
+Se oculto el HUD de juego detras de resultados y se agrego entrada de teclado
+de la interfaz para R. El boton y R restablecieron todos los campos consultados.
+
+Una corrida de regresion obtuvo22/23 por ruta invalidada del NPC22; otra obtuvo
+23/23. Se agrego margen de2s para invalidaciones transitorias durante carving;
+la regresion posterior obtuvo23/23, espera guia1, SinRuta0. La prueba completa
+de rescates se repitio despues del ajuste y volvio a aprobarse.
+La primera comprobacion de R no reinicio mediante Input System; tras incluir
+el evento de teclado de la interfaz, la comprobacion por tecla aprobo.
+
+PENDIENTE MANUAL:
+Partida completa a velocidad normal con teclado/raton, comodidad visual de
+seguidores y controles, y revision auditiva de la alarma en altavoces.
+No se construyo ejecutable ni se grabo video final en esta etapa.

@@ -3,6 +3,7 @@ using UnityEngine.AI;
 
 public sealed class Modulo236Emergencia : MonoBehaviour
 {
+    public bool interfazCentralizada;
     public enum Estado { Normal, EmergenciaActiva, EmergenciaControlada }
     public Estado estado;
     public Modulo236Evacuacion evacuacion;
@@ -67,6 +68,7 @@ public sealed class Modulo236Emergencia : MonoBehaviour
     public int Activos { get { int n = 0; foreach (var foco in focos) if (foco && foco.Encendido) n++; return n; } }
     void OnGUI()
     {
+        if(interfazCentralizada)return;
         GUI.Box(new Rect(18, 135, 650, 95), "");
         GUI.Label(new Rect(30, 143, 625, 23), "PRUEBA ETAPA 4 | F8: emergencia | E: recoger extintor | clic: descargar");
         GUI.Label(new Rect(30, 168, 625, 23), "Ctrl: agacharse | Estado: " + estado + " | Focos: " + Activos);

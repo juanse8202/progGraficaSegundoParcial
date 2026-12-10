@@ -4,6 +4,9 @@ using UnityEngine.InputSystem;
 
 public sealed class ExtintorModulo236 : MonoBehaviour
 {
+    public bool interaccionCentralizada;
+    public bool interfazCentralizada;
+    public Modulo236Misiones misiones;
     public Camera vista;
     public Transform recogida;
     public GameObject modeloMano;
@@ -27,7 +30,7 @@ public sealed class ExtintorModulo236 : MonoBehaviour
     }
     public bool Disparar(float segundos)
     {
-        if (!equipado || carga <= 0 || salud.Derrotado || !float.IsFinite(segundos) || segundos <= 0) return false;
+        if ((misiones && misiones.Finalizado) || !equipado || carga <= 0 || salud.Derrotado || !float.IsFinite(segundos) || segundos <= 0) return false;
         segundos = Mathf.Min(segundos, .1f, carga); carga -= segundos; solicitudes++;
         var impactos = Physics.RaycastAll(vista.transform.position, vista.transform.forward, alcance, (1 << 6) | (1 << 8), QueryTriggerInteraction.Collide);
         Array.Sort(impactos, (a, b) => a.distance.CompareTo(b.distance));
@@ -43,13 +46,15 @@ public sealed class ExtintorModulo236 : MonoBehaviour
     }
     void Update()
     {
-        if (Keyboard.current != null && Keyboard.current.eKey.wasPressedThisFrame) Recoger();
+        if (misiones && misiones.Finalizado) { if(descarga && descarga.isPlaying)descarga.Stop(); return; }
+        if (!interaccionCentralizada && Keyboard.current != null && Keyboard.current.eKey.wasPressedThisFrame) Recoger();
         bool emitiendo = equipado && carga > 0 && !salud.Derrotado && Mouse.current != null && Mouse.current.leftButton.isPressed;
         if (emitiendo) { Disparar(Time.deltaTime); if (!descarga.isPlaying) descarga.Play(); if (sonido && !sonido.isPlaying) sonido.Play(); }
         else { if (descarga && descarga.isPlaying) descarga.Stop(); if (sonido && sonido.isPlaying) sonido.Stop(); }
     }
     void OnGUI()
     {
+        if(interfazCentralizada)return;
         GUI.Label(new Rect(30, 238, 650, 30), (equipado ? "Extintor: " + carga.ToString("F1") + " s | " : "E cerca del extintor | ") + (carga <= 0 ? "Sin carga: evacua" : mensaje));
         if (equipado) GUI.Label(new Rect(Screen.width / 2 - 5, Screen.height / 2 - 12, 20, 25), "+");
     }

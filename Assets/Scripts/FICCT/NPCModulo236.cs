@@ -25,6 +25,7 @@ public sealed class NPCModulo236 : MonoBehaviour
     int punto;
     float siguienteAccion,proximaRevision,quieto;
     bool tieneObjetivo,evacuando,pendiente;
+    float rutaInvalidaDesde=-1;
     public bool Atascado => quieto>8;
     public bool Llego => estado==Actividad.EnEncuentro;
 
@@ -92,7 +93,15 @@ public sealed class NPCModulo236 : MonoBehaviour
         if(Time.time>=proximaRevision)
         {
             proximaRevision=Time.time+1;
-            if(agente.pathStatus!=NavMeshPathStatus.PathComplete){if(evacuando)Reintentar("Ruta invalidada");else Fallar("Ruta normal invalidada");return;}
+            if(agente.pathStatus!=NavMeshPathStatus.PathComplete)
+            {
+                // Carving puede invalidar un camino durante varios cuadros de recalculo.
+                if(rutaInvalidaDesde<0)rutaInvalidaDesde=Time.time;
+                if(Time.time-rutaInvalidaDesde<2)return;
+                rutaInvalidaDesde=-1;
+                if(evacuando)Reintentar("Ruta invalidada");else Fallar("Ruta normal invalidada");return;
+            }
+            rutaInvalidaDesde=-1;
         }
         float delta=Vector3.Distance(transform.position,ultimaPosicion);ultimaPosicion=transform.position;
         quieto=delta<.003f?quieto+Time.deltaTime:0;
