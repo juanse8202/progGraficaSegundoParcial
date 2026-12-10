@@ -1,6 +1,6 @@
 PASS
-A: biblioteca, descansos, limpieza, banos y escalera unica hasta salida principal: PASS; puntos 132/132; pasos 9961
-B: laboratorio, misma escalera y salida alternativa PB: PASS; puntos 28/28; pasos 2735
+A: biblioteca, descansos, limpieza, banos y escalera unica hasta salida principal: PASS; puntos 133/133; pasos 9914
+B: laboratorio, misma escalera y salida alternativa PB: PASS; puntos 25/25; pasos 1737
 Colision contra pared: True; x=-12,43
 Losas transitables: 5/5
-Baranda abierta superior evita avanzar al hueco: True; posicion (-22.50, 14.43, -3.68)
+Baranda superior: True; (-22.50, 14.43, 3.68)

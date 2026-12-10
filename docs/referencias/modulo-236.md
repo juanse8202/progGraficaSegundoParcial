@@ -173,3 +173,18 @@ Verificación mediante MCP: captura exterior de la esquina abierta; SphereCast f
 Pendientes de la revisión arquitectónica anterior: cerrar los accesos laterales y posterior de la biblioteca para dejar únicamente el frontal, resolver la segunda salida sin atravesar la biblioteca y precisar la ubicación/orientación de la escalera. El usuario confirma que la biblioteca está a la derecha de las escaleras mirando desde el frente. Estos pendientes no se presentan como implementados.
 
 Implementación reproducible: ApplySquareLibraryTablesAndBlueChairs() y ApplyOpenGroundFloorRestCorner() en Assets/Editor/FICCT236Builder.cs. Imagen: docs/diseno/ficct236-esquina-pb-abierta.png.
+
+
+## Distribución vigente: paso frontal, biblioteca y escalera retranqueada
+
+Esta revisión sustituye la distribución anterior de la esquina izquierda. Confirmación del usuario: el acceso a la biblioteca es únicamente frontal, desde el paso cubierto entre columnas; las bancas ocupan el sector delantero y la escalera queda más adentro, por el sector que antes ocupaban las bancas. La biblioteca está a la derecha del acceso a la escalera mirando la fachada.
+
+Implementación: biblioteca x=-12..12, frente retranqueado a z=-6,5; paso cubierto z=-10..-6,5 (3,5 m estimados), una apertura frontal de 2,4 m en x=4. Laterales cerrados y antigua apertura posterior sellada. Mesas frontales desplazadas detrás del nuevo frente. Bancas PB al frente; tercera banca lateral deja paso libre. Las columnas y los cuatro niveles superiores se conservan.
+
+Escalera única izquierda ahora en z=2..9, con acceso desde la zona abierta. Se trasladaron los huecos de las cuatro losas y se intercambiaron las aulas/laboratorios occidentales afectados para evitar intersecciones. Pizarras y mobiliario de esas salas conservan la orientación hacia la izquierda al entrar. No se confirmó una medida exacta ni la posición horizontal definitiva del núcleo; sigue siendo una aproximación visual para revisión manual.
+
+Salida alternativa del prototipo en el frente del descanso x=-18, z=-11, separada del acceso lateral abierto x=-24,z=0. Ambas comparten la única escalera; no se presentan como dos rutas verticales independientes ni como ubicaciones reales verificadas. El punto de encuentro permanece delante de la fachada.
+
+Verificación mediante MCP y CharacterController real: ruta A 133/133 PASS (biblioteca por frente, cinco niveles, descansos, limpieza y baños, descenso y patio); ruta B 25/25 PASS (laboratorio, misma escalera, salida frontal alternativa y patio). Colisión de pared PASS, soporte de losas 5/5, baranda superior PASS. Casts: frente de biblioteca libre, lados izquierdo/derecho y posterior cerrados. Ocho pizarras de salas intercambiadas quedan a la izquierda al entrar. Cero materiales nulos en la inspección; consola final sin errores ni advertencias. Escena guardada fuera de Play. No sustituye una revisión manual de proporciones y todas las aulas.
+
+Croquis vigente de planta baja: `croquis-pb-portico-modulo236.png`. Los croquis e imágenes anteriores son históricos y no reflejan la nueva posición de la escalera. Capturas vigentes: `ficct236-portico-biblioteca-escalera.png`, `ficct236-pasaje-frontal-biblioteca.png` y `ficct236-descanso-delante-escalera-fondo.png`. Método reproducible: `ApplyFrontPorticoAndRecessedStairs()` en `FICCT236Builder.cs`.

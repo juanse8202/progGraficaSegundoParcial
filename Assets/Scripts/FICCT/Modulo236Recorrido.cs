@@ -65,10 +65,10 @@ public sealed class Modulo236Recorrido : MonoBehaviour
         verificando=true;verificacionTerminada=false;resultadoVerificacion="";evidencias.Clear();
         movimiento.enabled=false;bool ok=true;Reubicar(puntoInicio);
         var ruta=new List<Vector3>{
-            new Vector3(-18,0,6),new Vector3(-18,0,0),new Vector3(-10,0,0),
-            new Vector3(4,0,0),new Vector3(4,0,-12),new Vector3(4,0,0),
-            new Vector3(-18,0,0),new Vector3(-21,0,0),
-            new Vector3(-21,0,-3.65f),new Vector3(-22.5f,0,-3.65f)};
+            new Vector3(-15,0,0),new Vector3(-15,0,-8),
+            new Vector3(4,0,-8),new Vector3(4,0,-4),new Vector3(4,0,0),
+            new Vector3(4,0,-8),new Vector3(-15,0,-8),new Vector3(-15,0,0),
+            new Vector3(-21,0,0),new Vector3(-21,0,-3.65f),new Vector3(-22.5f,0,-3.65f)};
         for(int piso=0;piso<4;piso++)
         {
             float y=piso*3.6f;
@@ -112,9 +112,8 @@ public sealed class Modulo236Recorrido : MonoBehaviour
             new Vector3(-21,14.4f,-3.65f),new Vector3(-19.5f,14.4f,-3.65f)};
         AgregarBajada(ruta);
         ruta.Add(new Vector3(-21,0,-3.65f));ruta.Add(new Vector3(-21,0,-1));
-        ruta.Add(new Vector3(-18,0,0));ruta.Add(new Vector3(-10,0,0));
-        ruta.Add(new Vector3(4,0,0));ruta.Add(new Vector3(4,0,13));
-        ruta.Add(new Vector3(27,0,13));ruta.Add(new Vector3(27,0,-23));ruta.Add(new Vector3(0,0,-23));
+        ruta.Add(new Vector3(-18,0,0));ruta.Add(new Vector3(-18,0,-12));
+        ruta.Add(new Vector3(-18,0,-23));ruta.Add(new Vector3(0,0,-23));
         yield return Seguir(ruta,"B: laboratorio, misma escalera y salida alternativa PB",success=>ok&=success);
         Reubicar(new Vector3(-13,.05f,5));
         for(int i=0;i<45;i++)cc.Move(new Vector3(.10f,-.12f,0));
@@ -148,6 +147,8 @@ public sealed class Modulo236Recorrido : MonoBehaviour
 
     IEnumerator Seguir(List<Vector3> ruta, string nombre, System.Action<bool> terminar)
     {
+        // Stair coordinates are mirrored toward the rear in the revised layout.
+        for(int i=0;i<ruta.Count;i++){var p=ruta[i];if(p.x<=-19 && Mathf.Abs(p.z)<9)ruta[i]=new Vector3(p.x,p.y,-p.z);}
         int index=0, pasos=0;
         Vector3 anterior=transform.position;
         int atascado=0;
