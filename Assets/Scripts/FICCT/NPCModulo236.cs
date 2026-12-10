@@ -49,6 +49,15 @@ public sealed class NPCModulo236 : MonoBehaviour
         if(motor.IntentarDestino(destino)){tieneObjetivo=true;pendiente=false;quieto=0;return true;}
         Fallar("Destino sin ruta completa");return false;
     }
+    public bool ReplanificarSalida(Vector3 nuevaSalida)
+    {
+        if(!alarmaRecibida || desorientado || pasoPorSalida || Llego || salidaIntermedia.x>=-24)return false;
+        salidaIntermedia=nuevaSalida;objetivo=nuevaSalida;motor.Detener();
+        estado=Actividad.Evacuando;evacuando=true;tieneObjetivo=false;pendiente=true;
+        siguienteAccion=Time.time+.6f;quieto=0;reintentos=0;motivoDetencion="Salida oeste bloqueada: recalcular hacia salida frontal";
+        return true;
+    }
+
     void Fallar(string motivo)
     {
         motor.Detener();estado=Actividad.SinRuta;tieneObjetivo=false;pendiente=false;motivoDetencion=motivo;

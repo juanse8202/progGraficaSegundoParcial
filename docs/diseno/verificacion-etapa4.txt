@@ -1,0 +1,63 @@
+ETAPA 4 - VERIFICACIONES MCP 2026-12-10
+
+NAVEGACION REAL PREVIA A EMERGENCIA:
+PASS Agente real piso 0 -> encuentro; recorrido=24,2m; tiempo=7,3s
+PASS Agente real piso 1 -> encuentro; recorrido=66,0m; tiempo=19,5s
+PASS Agente real piso 2 -> encuentro; recorrido=78,3m; tiempo=23,0s
+PASS Agente real piso 3 -> encuentro; recorrido=92,4m; tiempo=27,2s
+PASS Agente real piso 4 -> encuentro; recorrido=117,0m; tiempo=34,5s
+
+JUGADOR CON CHARACTERCONTROLLER:
+PASS Jugador: biblioteca, cinco niveles y salida frontal puntos=69/69 pasos=6467
+PASS Jugador: salida oeste puntos=3/3 pasos=871
+
+PRUEBA FINAL DE EMERGENCIA:
+PASS Estado normal sin fuego/alarma/bloqueo
+PASS Sin dano antes de emergencia
+PASS Extintor no se recoge a distancia
+PASS Recogida E por proximidad y linea libre
+PASS Alarma unica, dos focos iniciales y evacuacion
+PASS Extintor sin efecto fuera de alcance
+PASS Raycast respeta obstaculo entre jugador y fuego
+PASS Dano humo: de pie10/s, agachado3/s
+PASS Exposicion real al humo reduce SaludJugador
+PASS Postura agachada ajusta collider y camara
+PASS Recuperacion de postura en espacio libre
+PASS Fuego pequeno apagado por raycast; retira luz, dano y carving. Aciertos=26
+PASS Foco apagado no produce dano ni humo
+PASS Fuego grande no apagable con extintor
+PASS Apagar un foco no declara toda emergencia controlada
+PASS Agotamiento de carga sin descargas adicionales
+PASS Carving retira del NavMesh el centro de la salida bloqueada
+PASS Bloqueo carve activo y NPC redirigidos=12
+PASS Salida frontal alternativa mantiene ruta completa
+PASS Evacuacion con incendio/bloqueo: llegaron=23/23; espera guia=1; SinRuta=0
+PASS Propagacion temporizada acotada a cinco focos; crecimiento limitado
+PASS Dano no finito rechazado
+PASS Sin vida desactiva movimiento y muestra reinicio
+
+REINICIO DE PLAY SIN CAMBIOS DE SCRIPTS ENTRE SESIONES:
+PASS Estado Normal; 5/5 focos sin activar ni extinguidos; crecimiento0; bloqueo inactivo.
+PASS Alarma detenida; vida100; sin derrota; carga15; extintor sin recoger.
+PASS Poblacion24; alarma de evacuacion inactiva.
+
+REVISION VISUAL:
+Captura del fuego y humo en un aula y del extintor en primera persona.
+Se aclaro el material de descarga para distinguir el polvo del humo negro.
+No es una comprobacion de teclas fisicas ni de sonido escuchado.
+
+GUARDADO Y CONSOLA:
+Escena guardada fuera de Play: 24 NPC, 5 focos, estado Normal, bloqueo inactivo,
+cero scripts faltantes y referencias del extintor presentes.
+La compilacion final no introdujo errores de scripts. Tras recargar el dominio
+aparecio una advertencia de reconexion WebSocket del plugin MCP; las consultas
+durante las pruebas en Play devolvieron cero errores y advertencias.
+
+LIMITES Y MANUAL PENDIENTE:
+Pruebas personalizadas en Play, no Unity Test Framework. Se acelero el tiempo a6x
+y se restauro despues. Una primera corrida fallo solo por iniciar la prueba de
+recogida ya cerca del extintor; se preparo una posicion distante y se repitio toda
+la prueba con resultado aprobado. Se reutilizo el obstaculo ya incluido en el prefab
+tras detectar su existencia durante la instalacion; no se duplicaron componentes.
+Pendiente comprobar audio en altavoces, comodidad/legibilidad a1x y teclas/raton
+en una partida manual completa. No se hizo build en esta etapa.

@@ -20,6 +20,8 @@ public class SaludJugador : MonoBehaviour
     [SerializeField] AudioSource sonidoQuemadura;
     [SerializeField] GameObject mensajeFinal;
  
+    public float Vida => vida;
+    public bool Derrotado => derrotado;
     float vida;
     float tiempoEnLlamas;   // segundos que le quedan ardiendo
     bool derrotado;
@@ -27,9 +29,9 @@ public class SaludJugador : MonoBehaviour
     void Start()
     {
         vida = vidaMaxima;
-        barraVida.maxValue = vidaMaxima;
-        barraVida.value = vida;
-        mensajeFinal.SetActive(false);
+        if(barraVida)barraVida.maxValue = vidaMaxima;
+        if(barraVida)barraVida.value = vida;
+        if(mensajeFinal)mensajeFinal.SetActive(false);
     }
  
     // La llama el fuego en cada cuadro mientras el jugador lo toca.
@@ -38,12 +40,20 @@ public class SaludJugador : MonoBehaviour
         tiempoEnLlamas = segundosEnLlamas;
     }
  
+    public void RecibirDano(float cantidad)
+    {
+        if(derrotado || !float.IsFinite(cantidad) || cantidad<=0)return;
+        vida=Mathf.Max(0,vida-cantidad);
+        if(barraVida)barraVida.value=vida;
+        if(vida<=0)Perder();
+    }
+
     void Update()
     {
         if (derrotado)
         {
             // Con R se vuelve a cargar la escena desde el principio.
-            if (Keyboard.current.rKey.wasPressedThisFrame)
+            if (Keyboard.current!=null && Keyboard.current.rKey.wasPressedThisFrame)
             {
                 SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
             }
@@ -57,7 +67,7 @@ public class SaludJugador : MonoBehaviour
             // Time.deltaTime son los segundos desde el cuadro anterior:
             // multiplicar por él hace que se pierda danoPorSegundo en cada segundo.
             vida -= danoPorSegundo * Time.deltaTime;
-            barraVida.value = vida;
+            if(barraVida)barraVida.value = vida;
             if (vida <= 0f)
             {
                 Perder();
@@ -76,6 +86,7 @@ public class SaludJugador : MonoBehaviour
         {
             alfa += 0.15f + Mathf.PingPong(Time.time * 2f, 0.15f);
         }
+        if(!pantallaRoja || !llamasEnVista || !sonidoQuemadura)return;
         Color color = pantallaRoja.color;
         color.a = alfa;
         pantallaRoja.color = color;
@@ -97,11 +108,12 @@ public class SaludJugador : MonoBehaviour
     {
         derrotado = true;
         vida = 0f;
-        barraVida.value = 0f;
-        controlador.enabled = false;   // ya no se mueve, y su OnDisable libera el ratón
-        llamasEnVista.Stop();
-        sonidoQuemadura.Stop();
-        mensajeFinal.SetActive(true);
+        if(barraVida)barraVida.value = 0f;
+        if(controlador)controlador.enabled = false;   // ya no se mueve, y su OnDisable libera el ratón
+        if(llamasEnVista)llamasEnVista.Stop();
+        if(sonidoQuemadura)sonidoQuemadura.Stop();
+        if(mensajeFinal)mensajeFinal.SetActive(true);
+        var recorrido=GetComponent<Modulo236Recorrido>();if(recorrido)recorrido.enabled=false;
         Debug.Log("El jugador se quemó.");
     }
 }

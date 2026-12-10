@@ -11,10 +11,10 @@ Abrir esa escena y entrar en Play. Se conserva la arquitectura corregida de cinc
 | WASD / raton | Caminar / mirar |
 | Shift | Correr |
 | R | Volver al inicio del jugador, sin reiniciar los NPC |
-| F8 | Activar la alarma provisional de prueba de la etapa 3 |
+| F8 | Activar emergencia de prueba: alarma, fuego y evacuacion |
 | Detener y volver a Play | Reiniciar la simulacion y las actividades |
 
-Al activar F8, 23 NPC evacuan por dos salidas hacia posiciones separadas del encuentro. El NPC amarillo del segundo piso espera guia; la interaccion de rescate se implementara despues. El panel inferior identifica expresamente la alarma como herramienta de prueba.
+Al activar F8 suena la alarma, aparecen los focos iniciales y comienza la evacuacion. La salida oeste se bloquea a los 18 s y los NPC afectados se redirigen a la salida frontal. El NPC amarillo del segundo piso sigue esperando guia; el rescate se implementara despues. F8 continua rotulado como herramienta de prueba.
 
 ## Estado de los requisitos
 
@@ -25,7 +25,8 @@ Al activar F8, 23 NPC evacuan por dos salidas hacia posiciones separadas del enc
 | Alarma, distintas velocidades y rutas | Modulo236Evacuacion.cs; tecla F8 |
 | Persona desorientada | NPC_16, segundo piso; EsperandoGuia |
 | Tratamiento de rutas invalidas y atascos | PersonaEvacuando.cs y NPCModulo236.cs |
-| Rescates, misiones, fuego/humo, extintor y bloqueo dinamico | Pendiente de etapas posteriores |
+| Fuego/humo, extintor y bloqueo dinamico | Etapa 4: Modulo236Emergencia, FocoIncendioModulo236, ExtintorModulo236 y ExposicionModulo236 |
+| Rescates y misiones | Pendiente de etapas posteriores |
 | Shader Graph de emergencia, corte de luces y resultados | Pendiente |
 | Build ejecutable y video de entrega | Pendiente |
 
@@ -47,3 +48,18 @@ No se utilizan Git LFS ni capturas o respaldos temporales como dependencias de l
 ## Revision de alturas y banos
 
 La altura entre pisos es ahora4m, con3.76m libres y camaraFOV72. Los banos incluyen mesones con lavamanos, espejos en Play y tres cabinas individuales. Ver [detalle y pruebas actualizadas](docs/diseno/alturas-banos.md).
+
+## Etapa 4: emergencia jugable
+
+E recoge el extintor junto a la escalera de PB; clic izquierdo descarga (15 s de carga,
+4 m de alcance). Ctrl izquierdo permite agacharse: el humo causa menos dano.
+Los fuegos pequenos se apagan; los grandes obligan a evacuar. R reinicia la escena
+si el jugador pierde toda su vida. En condiciones normales conserva volver al inicio.
+
+La sirena es un audio original sintetizado; el fuego reutiliza los recursos de clase.
+No requiere servicios externos. Se verificaron cinco niveles, jugador, extintor,
+bloqueo real con carve y 23/23 evacuados, con una persona esperando guia.
+La revision auditiva y la partida manual a velocidad normal siguen pendientes.
+
+Detalle y supuestos: [etapa 4](docs/diseno/etapa4-emergencia.md).
+Resultados: [verificacion](docs/diseno/verificacion-etapa4.txt).
