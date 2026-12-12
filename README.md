@@ -1,110 +1,96 @@
-# Simulacro FICCT - Modulo 236
+# Simulacro de incendio FICCT · Módulo 236
 
-Proyecto Unity 6000.6.12f1. Escena de trabajo: `Assets/Scenes/FICCT_Modulo236.unity`.
+## Entrega final lista para descargar
 
-## Ejecutar el prototipo
+**[Descargar la entrega final en GitHub Releases](https://github.com/juanse8202/progGraficaSegundoParcial/releases/tag/entrega-final-2026-12-12)**
 
-Abrir esa escena y entrar en Play. Se conserva la arquitectura corregida de cinco niveles, una escalera, biblioteca, caja, sala docente y Centro Interno. Hay 24 NPC originales con actividad normal y tres personas rescatables adicionales en los pisos 1, 2 y 3 (27 personas en total).
+La versión final completa se distribuye mediante los adjuntos de Releases, sin consumir presupuesto Git LFS. El código visible en la rama `main` corresponde a las etapas anteriores; **el proyecto actualizado y su historial completo están dentro del ZIP del proyecto adjunto**. No usar los “Source code (zip)” / “Source code (tar.gz)” automáticos para obtener la versión final.
 
-| Control | Accion |
+| Archivo | Contenido |
 |---|---|
-| WASD / raton | Caminar / mirar |
-| Shift | Correr |
-| R | Reiniciar todo el simulacro |
-| F8 | Activar emergencia de prueba: alarma, fuego y evacuacion |
-| Detener y volver a Play | Reiniciar la simulacion y las actividades |
+| [FICCT236_Windows.zip](https://github.com/juanse8202/progGraficaSegundoParcial/releases/download/entrega-final-2026-12-12/FICCT236_Windows.zip) | Juego Windows x64 completo; extraer todo y abrir FICCT236.exe |
+| [Presentacion_FICCT236.mp4](https://github.com/juanse8202/progGraficaSegundoParcial/releases/download/entrega-final-2026-12-12/Presentacion_FICCT236.mp4) | Video de 2:52, con audio y partida completa |
+| [Proyecto_Unity_Con_Historial.zip](https://github.com/juanse8202/progGraficaSegundoParcial/releases/download/entrega-final-2026-12-12/Proyecto_Unity_Con_Historial.zip) | Proyecto e historial Git en un bundle sin Git LFS |
+| [Documentacion_Presentacion.zip](https://github.com/juanse8202/progGraficaSegundoParcial/releases/download/entrega-final-2026-12-12/Documentacion_Presentacion.zip) | README, informe, evidencias, guion e índice |
+| [SHA256SUMS.txt](https://github.com/juanse8202/progGraficaSegundoParcial/releases/download/entrega-final-2026-12-12/SHA256SUMS.txt) | Integridad de los archivos |
 
-Al activar F8 suena la alarma, aparecen los focos iniciales y comienza la evacuacion. La salida oeste se bloquea a los 18 s y los NPC afectados se redirigen a la salida frontal. El NPC amarillo del segundo piso espera guia y ahora se puede ayudar con E. F8 continua rotulado como herramienta de prueba.
+## Ejecutar el juego
 
-## Estado de los requisitos
+Descomprimir **todo** FICCT236_Windows.zip en una carpeta nueva y abrir FICCT236.exe. Conservar FICCT236_Data, MonoBleedingEdge, UnityPlayer.dll y los demás archivos. No basta con copiar el exe solo.
 
-| Requisito | Estado / ubicacion |
+No requiere Unity, cuenta Avatar SDK ni nuevas generaciones para jugar. El ejecutable es Windows de 64 bits; no se incluye una aplicación macOS. F11 / Alt+Enter alternan pantalla completa y ventana.
+
+## Restaurar el proyecto y su historial sin Git LFS
+
+1. Extraer Proyecto_Unity_Con_Historial.zip.
+2. Con Git instalado, ejecutar RESTAURAR_PROYECTO.cmd; también puede usarse:
+
+```sh
+git clone Proyecto_FICCT236.bundle Proyecto_Unity
+```
+
+3. Abrir Proyecto_Unity con Unity **6000.6.12f1**.
+4. Abrir la escena:
+
+```text
+Assets/AvatarGeneration/Scenes/UniversitySimulationStage45_Estudiantes.unity
+```
+
+El bundle contiene todos los archivos y commits; no es un puntero ni requiere conexión para restaurarse. No se necesita Git LFS ni cuenta GitHub. El commit portable es `26163c9ebb7b1da5d2851311d42a8dbf4f2af299`. Se contrastaron la escena por SHA-256 y 107 scripts con la versión final grabada.
+
+## Controles
+
+| Control | Acción |
 |---|---|
-| Ambiente FICCT, cinco niveles, escalera y patio | Escena FICCT_Modulo236; medidas aproximadas |
-| NavMesh, 24 personas y actividad previa | Modulo236_NavMesh.asset, NPCModulo236.cs |
-| Alarma, distintas velocidades y rutas | Modulo236Evacuacion.cs; tecla F8 |
-| Persona desorientada | NPC_16, segundo piso; guia con E mediante RescatableModulo236 |
-| Tratamiento de rutas invalidas y atascos | PersonaEvacuando.cs y NPCModulo236.cs |
-| Fuego/humo, extintor y bloqueo dinamico | Etapa 4: Modulo236Emergencia, FocoIncendioModulo236, ExtintorModulo236 y ExposicionModulo236 |
-| Tres rescates, guia y pulsador | RescatableModulo236, InteraccionJugadorModulo236 y Modulo236Misiones |
-| Resultados y reinicio completo | Modulo236Misiones |
-| Shader Graph de emergencia y corte de luces | Pendiente |
-| Build ejecutable y video de entrega | Pendiente |
+| Enter | Comenzar |
+| WASD / ratón | Mover / mirar |
+| Shift / Ctrl | Correr / agacharse |
+| E | Recoger extintor, pulsador, puertas, interruptor y ayuda |
+| Clic izquierdo | Descargar extintor |
+| R | Reiniciar |
+| F8 | Prueba de alarma; no completa la misión del pulsador |
+| F10 | Población y opción de luz roja sin parpadeo |
+| F11 / Alt+Enter | Pantalla completa / ventana |
+| Esc | Salir del ejecutable |
 
-Los scripts heredados de emergencia se conservan, pero no se presentan como una implementacion integrada de los requisitos pendientes en esta escena.
+## Rescates y cuatro misiones
 
-## Documentacion y pruebas
+| Persona | Ubicación inicial | Porcentaje |
+|---|---|---:|
+| Ing. Peinado | Centros de carrera del piso 3 | 40% |
+| Encargado de laboratorio | Oficinas detrás del ascensor del piso 4 | 30% |
+| Estudiante 1 | Lugar indicado por el juego | 10% |
+| Estudiante 2 | Lugar indicado por el juego | 10% |
+| Estudiante 3 | Lugar indicado por el juego | 5% |
+| Estudiante desorientado | Descanso del piso 2 | 5% |
 
-- [Distribucion arquitectonica](docs/diseno/estructura-modulo236.md): consultar sus ultimas revisiones.
-- [Referencias y decisiones](docs/referencias/modulo-236.md).
-- [Etapa 3: implementacion, supuestos, controles y limites](docs/diseno/etapa3-poblacion-evacuacion.md).
-- [Resultados ejecutados](docs/diseno/verificacion-etapa3.txt).
+Las ubicaciones iniciales se conservan. Tras ayudar con E, el grupo acompaña al jugador de un aula a la siguiente. Mientras revisa un aula o laboratorio, los rescatados esperan en posiciones separadas fuera de su puerta y retoman automáticamente el seguimiento al salir; no hace falta volver a pulsar E.
 
-Menus de Editor en **FICCT > Etapa 3**: hornear NavMesh, probar agente desde cada piso, crear poblacion si no existe, probar poblacion/alarma y probar jugador. Para pruebas en Play, usar una sesion nueva y ejecutar cada prueba por separado.
+El porcentaje se acredita al llegar cada persona al punto de encuentro. Las cuatro misiones son: activar el pulsador, completar los seis rescates/100%, guía a salvo y llegada del jugador con vida. La salida oeste se bloquea durante la emergencia; usar la salida frontal alternativa.
 
-Tras cambios geometricos, reconstruir mediante el menu de etapa 3 para conservar el perfil de agente probado. No regenerar el edificio con los constructores arquitectonicos historicos: no reproducen todas las correcciones de la escena.
+Límite: 8 minutos desde la alarma; ideal: 3 minutos. Seguridad inicial 100, -20 al entrar en humo y -10 por llegada exitosa después del ideal. Seguridad y porcentaje de rescates son distintos.
 
-No se utilizan Git LFS ni capturas o respaldos temporales como dependencias de la escena.
+## Implementación en el proyecto adjunto
 
-## Revision de alturas y banos
+| Requisito | Archivos principales |
+|---|---|
+| Edificio, aulas, escaleras y patio | Escena final y Assets/Editor/FICCT236*.cs |
+| 30 estudiantes, perfiles y navegación | PoblacionUniversitaria236.cs, NPCModulo236.cs |
+| Seis rescates ponderados y misiones | RescatableModulo236.cs, Modulo236Misiones.cs |
+| Espera exterior y seguimiento entre aulas | EsperaFueraAula236.cs |
+| Colisión de avatares y evasión del jugador | ColisionAvatar236.cs, ColisionJugadorAvatares236.cs |
+| Puertas interactivas y carving | PuertaAula236.cs |
+| Fuego, humo, postura y extintor | Modulo236Emergencia.cs, FocoIncendioModulo236.cs, ExposicionModulo236.cs, ExtintorModulo236.cs, HumoRuta236.cs |
+| Señalización y luminarias rojas intermitentes | IluminacionEmergenciaModulo236.cs, SenalEmergenciaModulo236.cs y Assets/FICCT236/Shaders |
+| Tiempo, puntaje, bienvenida y pantalla completa | TutorialCompleto236.cs |
+| Primer avatar personal y dos cargos locales | AvatarPlayerAutoLoad.cs, RescatableModulo236.cs |
+| Mochilas mates y estudiantes sin gafas | MochilaUniversitaria236.cs, AsignadorLocal45.cs |
+| 49 Mac con manzana y escritorio decorativo macOS | FICCT236MacOSAppearance.cs y Assets/FICCT236/AulaMac3 |
 
-La altura entre pisos es ahora4m, con3.76m libres y camaraFOV72. Los banos incluyen mesones con lavamanos, espejos en Play y tres cabinas individuales. Ver [detalle y pruebas actualizadas](docs/diseno/alturas-banos.md).
+Los scripts están en Assets/Scripts/FICCT, Assets/FICCT236/PuertasEstudiantes, Assets/AvatarGeneration/PopulationStage* y Assets/Editor.
 
-## Etapa 4: emergencia jugable
+## Video y verificación
 
-E recoge el extintor junto a la escalera de PB; clic izquierdo descarga (15 s de carga,
-4 m de alcance). Ctrl izquierdo permite agacharse: el humo causa menos dano.
-Los fuegos pequenos se apagan; los grandes obligan a evacuar. Desde la etapa 5,
-R reinicia toda la escena tanto durante el juego como en los resultados.
+El video termina con **6/6 personas a salvo, 100% de rescates, guía a salvo y 4/4 misiones**. Es una demostración automatizada de una partida real con movimiento mediante CharacterController, colisiones e interacciones del juego, sin marcar objetivos artificialmente. Reproducción **1.41×**, indicada en pantalla, para ajustar la partida completa a **2:52**. Conserva el audio original.
 
-La sirena es un audio original sintetizado; el fuego reutiliza los recursos de clase.
-No requiere servicios externos. Se verificaron cinco niveles, jugador, extintor,
-bloqueo real con carve y 23/23 evacuados, con una persona esperando guia.
-La revision auditiva y la partida manual a velocidad normal siguen pendientes.
-
-Detalle y supuestos: [etapa 4](docs/diseno/etapa4-emergencia.md).
-Resultados: [verificacion](docs/diseno/verificacion-etapa4.txt).
-
-## Etapa 5: rescates, pulsador y resultados
-
-Mira un objetivo a menos de2.6m y pulsa E: recoger extintor, activar pulsador
-o ayudar a una persona. Una pulsacion realiza una sola accion y no atraviesa
-paredes. El pulsador rojo esta en PB junto a la puerta del Centro Interno.
-F8 sigue siendo una prueba y no completa la mision del pulsador.
-
-Ayuda a las tres personas naranjas de aulas de los pisos1,2,3 y a la persona
-amarilla del descanso del piso2. Te siguen por NavMesh; solo cuentan a salvo
-cuando llegan a sus puestos dentro del punto de encuentro.
-
-Exito: activar pulsador, salvar3/3, guiar a la persona desorientada y llegar
-con vida al encuentro. Llegar antes con objetivos pendientes permite continuar.
-Sin vida se obtiene fracaso. Los resultados muestran tiempo desde la primera
-alarma, rescates, guia y misiones. R o el boton reinician todo el simulacro.
-No existe un limite de tiempo arbitrario.
-
-Detalle: [etapa5](docs/diseno/etapa5-rescates-misiones.md).
-Pruebas: [verificacion](docs/diseno/verificacion-etapa5.txt).
-La etapa 6 incorpora Shader Graph, corte de luces e iluminacion de emergencia.
-Quedan pendientes partida manual integral, build y video de entrega. MetaPerson no se utiliza.
-
-## Etapa 6: senalizacion e iluminacion de emergencia
-
-El Shader Graph editable esta en `Assets/FICCT236/Shaders/SenalEmergencia.shadergraph`,
-con material `Assets/FICCT236/Materials/SenalEmergencia.mat` (URP Unlit).
-Las 39 caras de senal son verdes en normal, ambar con pulso suave de 1 Hz durante
-la alarma y rojas con X / SALIDA BLOQUEADA donde se cierra la salida oeste.
-La salida frontal hacia el patio permanece indicada. El texto no parpadea.
-
-La alarma apaga 63 luces normales y activa 45 luces de reserva sin sombras.
-Se conservan las 5 luces del fuego y el sol. El ambiente reducido permite
-percibir el corte y recorrer el edificio. R, el boton y una nueva sesion de
-Play restauran luces, paneles y senales sin modificar materiales compartidos.
-
-Ver [diseno e inventario](docs/diseno/etapa6-senalizacion-iluminacion.md) y
-[pruebas realizadas](docs/diseno/verificacion-etapa6.txt). Aprobaron navegacion
-desde 5 niveles, evacuados 23/23, extintor/dano y rescates 3/3 + guia 1/1, resultados
-y reinicio. Se inspeccionaron vistas de 5 niveles, escalera, salidas y patio.
-
-Para entregar: partida manual completa 1x, revision auditiva y de rendimiento,
-build Windows/macOS, verificar un clon limpio y video de 2-3 minutos. MetaPerson
-y reproduccion en el televisor no forman parte de esta etapa.
+La documentación distingue pruebas actuales e históricas. Se conservaron las licencias de las muestras. Los 30 estudiantes reutilizan cinco bases humanas oficiales; no se afirma que sean 30 rostros únicos. Las dos personas del personal y el avatar protagonista están incluidos para uso local. No se generan avatares al jugar.
